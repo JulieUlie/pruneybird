@@ -15,7 +15,7 @@ await page.evaluate(() => localStorage.clear());
 await page.reload();
 await page.waitForTimeout(400);
 await page.addStyleTag({ content: `
-  header,footer,.dock,.side,.bubble,.toast,#spots{display:none!important}
+  header,footer,.dock,.pop,.bubble,.toast,#spots,#poops{display:none!important}
   main{display:block;padding:0;max-width:none}
   .stage{border:0;border-radius:0;box-shadow:none}
   .scene{width:1200px;height:630px;aspect-ratio:auto}
@@ -34,7 +34,7 @@ await page.evaluate(() => {
   d.innerHTML = '<h1>Pruney<span>bird</span></h1><p>Look after Piko, a green-cheeked conure, and find the comfiest spots in the living room for preening.</p>';
   scene.appendChild(d);
   const p = document.createElement('div'); p.className = 'port2';
-  const s = document.getElementById('portSvg').cloneNode(true); s.setAttribute('viewBox','20 40 200 200'); p.appendChild(s); scene.appendChild(p);
+  const s = document.getElementById('portSvg'); s.setAttribute('viewBox','20 40 200 200'); p.appendChild(s); scene.appendChild(p);
 });
 await page.evaluate(() => document.fonts.ready);
 await page.waitForTimeout(300);

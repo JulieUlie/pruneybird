@@ -27,16 +27,18 @@ header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px clam
 .logo span{color:var(--gold)}
 .tag{display:flex;align-items:center;gap:8px;background:var(--panel);border:3px solid var(--line);border-radius:14px;padding:4px 10px 4px 12px}
 .tag input{background:none;border:0;color:var(--ink);font:400 22px "Lilita One",sans-serif;width:7.5em;padding:4px 0}
-.bond{margin-left:auto;display:flex;align-items:center;gap:10px;background:var(--panel);border:3px solid var(--line);border-radius:14px;padding:6px 12px}
-.bond .lv{font:400 26px "Lilita One";color:var(--gold);line-height:1}
-.bond .bar{width:120px}
+.bond{margin-left:auto;flex-shrink:0;display:flex;align-items:center;gap:10px;background:var(--panel);border:3px solid var(--line);border-radius:14px;padding:6px 12px}
+.bond .lv{font:400 26px "Lilita One",Impact,system-ui,sans-serif;color:var(--gold);line-height:1;min-width:.8em;text-align:center;font-variant-numeric:tabular-nums}
+.bond .bar{width:120px;flex:0 0 120px}
+.bond .xpn{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;min-width:3.4em}
 .goal{font-size:14px;color:var(--mute)}
 .goal b{color:var(--ink)}
-main{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:0 clamp(12px,3vw,28px) 28px;max-width:1440px;margin:auto}
-@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
-.stage{background:var(--panel);border:4px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 0 var(--line)}
+:root{--stageW:max(640px,calc((100vh - 200px)*1.6667))}
+main{padding:0 clamp(12px,3vw,28px) 28px;max-width:min(1440px,calc(var(--stageW) + 56px));margin:auto}
+header,footer{max-width:min(1440px,calc(var(--stageW) + 56px))!important}
+.stage{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;background:var(--panel);border:4px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 0 var(--line)}
 .scene{position:relative;aspect-ratio:1200/720;width:100%}
-.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene>#room{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bubble{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#2a1b33;border:3px solid var(--line);border-radius:16px;padding:4px 12px;font:400 clamp(13px,1.6vw,18px)/1.2 "Lilita One";white-space:nowrap;pointer-events:none;transition:opacity .2s;opacity:0;z-index:3}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--line);border-bottom:0}
 .bubble.on{opacity:1}
@@ -53,16 +55,25 @@ main{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) 340px;ga
 .sep{flex:1}
 .tog{min-height:44px;padding:4px 12px;border:3px solid var(--line);border-radius:10px;background:#2a1d33;font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}
 .tog[aria-pressed=true]{background:var(--gold);color:#2a1b33}
-.side{display:flex;flex-direction:column;gap:14px}
-.card{background:var(--panel);border:4px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 6px 0 var(--line)}
-.card h2{font-size:22px;margin-bottom:8px;color:var(--gold)}
+/* Piko's details: a popup over the right side of the room */
+.pop{position:absolute;top:12px;right:12px;z-index:4;width:min(350px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;gap:12px;background:var(--panel);border:4px solid var(--line);border-radius:20px;box-shadow:0 6px 0 var(--line);padding:12px;-webkit-user-select:none;user-select:none}
+.pop.left{right:auto;left:12px}
+.pop[hidden]{display:none}
+.pop h2{font-size:19px;margin-bottom:6px;color:var(--gold)}
+.pophead{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:start}
+.popname{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.x{flex:none;width:38px;height:38px;border:3px solid var(--line);border-radius:10px;background:#2a1d33;font:400 22px/1 "Lilita One",Impact,sans-serif;display:grid;place-items:center;padding:0}
+.x:hover{background:#4b3360}
+.pop .sec{border-top:3px solid var(--line);padding-top:10px}
+.porthint{display:block;text-align:center;font-size:11px;color:var(--mute);margin-top:4px}
+@media(max-width:700px){.pop,.pop.left{position:fixed;left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:72vh}}
 .port{position:relative;border-radius:14px;overflow:hidden;border:3px solid var(--line);aspect-ratio:1/1;cursor:pointer}
 .port svg{width:100%;height:100%;display:block}
-.port .mood{position:absolute;left:8px;bottom:8px;background:var(--line);border-radius:10px;padding:2px 10px;font-size:14px}
-.port .ring{position:absolute;right:8px;top:8px;width:46px;height:46px}
-.stats{display:grid;gap:8px;margin-top:12px}
-.st{display:grid;grid-template-columns:22px 70px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:14px}
-.st svg{width:22px;height:22px}
+.mood{font:400 20px/1.1 "Lilita One",Impact,sans-serif;color:var(--lime)}
+.ring{position:absolute;z-index:2;width:clamp(28px,3.4vw,44px);height:clamp(28px,3.4vw,44px);transform:translate(-50%,-50%);pointer-events:none}
+.stats{display:grid;gap:7px}
+.st{display:grid;grid-template-columns:18px 56px minmax(0,1fr) 26px;gap:6px;align-items:center;font-size:13px}
+.st svg{width:18px;height:18px}
 .bar{height:14px;background:#1a1220;border:2px solid var(--line);border-radius:8px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:6px;transition:width .4s}
 .num{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -72,8 +83,8 @@ main{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) 340px;ga
 .fac{display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px 10px;align-items:center;font-size:13px;color:var(--mute)}
 .fac .bar{height:10px}
 .hint{font-size:13px;color:var(--mute);margin:10px 0 0}
-.jr{display:grid;gap:6px}
-.jr button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:#2a1d33;font-size:14px}
+.jr{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.jr button{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;align-items:center;text-align:left;min-height:44px;padding:5px 8px;border:2px solid var(--line);border-radius:10px;background:#2a1d33;font-size:14px}
 .jr button.here{background:#4b3360;border-color:var(--cyan)}
 .jr small{color:var(--mute);display:block;font-size:12px}
 .mini{display:flex;gap:2px}.mini svg{width:14px;height:14px}
@@ -85,7 +96,15 @@ main{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) 340px;ga
 .spot.cur{display:none}
 .spot .pulse{fill:none;stroke:#fff;stroke-width:2;animation:pulse 2s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{from{opacity:.8;transform:scale(.6)}to{opacity:0;transform:scale(1.6)}}
-#petPos{cursor:pointer}
+#petPos{cursor:pointer;outline:none}
+#petPos:focus-visible .b-root{filter:drop-shadow(0 0 4px #3fd8e8)}
+/* droppings */
+.poo{cursor:pointer;outline:none}
+.poo .pb{transform-box:fill-box;transform-origin:50% 80%;transition:transform .12s}
+.poo:hover .pb,.poo:focus-visible .pb{transform:scale(1.4)}
+.poo:focus-visible .hit{stroke:#3fd8e8;stroke-width:2.5}
+.poo.new .pb{animation:plop .45s ease-in}
+@keyframes plop{from{transform:translateY(-34px) scale(.7);opacity:.2}to{transform:none;opacity:1}}
 /* bird rig: every animated part is wrapped so its pivot is the local origin */
 .pet .b-root,.pet .b-head,.pet .b-wing,.pet .b-flyw,.pet .b-tail,.pet .b-body{transform-origin:0 0}
 .pet .b-root{animation:breathe 3.2s ease-in-out infinite}
@@ -112,6 +131,13 @@ main{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) 340px;ga
 .pet.startle .b-body{transform:scale(.94,1.06)}
 .pet.wet .b-body,.pet.wet .b-head,.pet.wet .b-wing,.pet.wet .b-tail{filter:brightness(.8) saturate(1.25)}
 .pet.wet .b-drops{display:inline}
+.pet.sing .b-head{animation:singHead .5s ease-in-out infinite alternate}
+.pet.sing .b-root{animation:singBob .5s ease-in-out infinite alternate}
+.pet.sing .b-tail{animation:sway 1s ease-in-out infinite}
+.pet.poop .b-tail{animation:none;transform:rotate(16deg)}
+.pet.poop .b-root{animation:none;transform:scale(1.03,.96)}
+@keyframes singHead{from{transform:rotate(-4deg)}to{transform:rotate(-20deg)}}
+@keyframes singBob{from{transform:translateY(0) scale(1,1)}to{transform:translateY(-3px) scale(1.03,.98)}}
 .b-z text{font:400 16px "Lilita One";fill:#fff;stroke:var(--line);stroke-width:4px;paint-order:stroke;animation:zz 2s infinite}
 @keyframes zz{from{opacity:0;transform:translate(0,0)}30%{opacity:1}to{opacity:0;transform:translate(14px,-22px)}}
 @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.985)}}
@@ -144,7 +170,7 @@ footer{max-width:1440px;margin:auto;padding:0 clamp(12px,3vw,28px) 28px;color:va
   <h1 class="logo">Pruney<span>bird</span></h1>
   <label class="tag" title="Rename your bird"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="#ffc93c" stroke="#14101a" stroke-width="2"/></svg><input id="nm" maxlength="14" aria-label="Bird name" value="Piko"></label>
   <span class="goal">Today: <b id="goalTxt">0 / 3</b> comfy preens (4+ feathers)</span>
-  <div class="bond" title="Bond level grows with good preens and scritches"><span class="disp" style="font-size:14px;color:var(--mute)">Bond</span><span class="lv" id="lv">1</span><div class="bar"><i id="xpBar" style="background:var(--gold);width:0"></i></div></div>
+  <div class="bond" title="Bond level grows with good preens and scritches"><span class="disp" style="font-size:14px;color:var(--mute)">Bond</span><span class="lv" id="lv">1</span><div class="bar"><i id="xpBar" style="background:var(--gold);width:0"></i></div><small class="xpn" id="xpTxt">0/60</small></div>
 </header>
 
 <main>
@@ -463,6 +489,8 @@ footer{max-width:1440px;margin:auto;padding:0 clamp(12px,3vw,28px) 28px;color:va
         <path d="M1100 284 H1180" stroke="#c9b18a" stroke-width="2"/>
         <path d="M1116 226 H1164" stroke="#fff" stroke-width="2" opacity=".7"/>
       </g>
+      <!-- droppings (click to clean) -->
+      <g id="poops"></g>
       <!-- light / time overlays -->
       <rect class="night" id="night" width="1200" height="720" fill="#151339" opacity="0" pointer-events="none"/>
       <circle class="lampGlow" id="lampGlow" cx="1140" cy="300" r="330" fill="url(#glow)" opacity="0" pointer-events="none"/>
@@ -480,7 +508,7 @@ footer{max-width:1440px;margin:auto;padding:0 clamp(12px,3vw,28px) 28px;color:va
         <circle cx="585" cy="292" r="40" fill="#fff6dc" opacity=".25" filter="url(#glowF)"/>
       </g>
       <!-- bird -->
-      <g id="petPos" class="pet" role="button" aria-label="Your conure. Click for head scritches"></g>
+      <g id="petPos" class="pet" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" aria-label="Piko. Click for details"></g>
       <!-- cage front bars drawn over the bird -->
       <g id="cageFront" stroke="#14101a" stroke-width="2.5" fill="none" pointer-events="none">
         <path d="M304 432 V300 C304 256 432 256 432 300 V432" stroke-width="4"/>
@@ -492,6 +520,39 @@ footer{max-width:1440px;margin:auto;padding:0 clamp(12px,3vw,28px) 28px;color:va
     </svg>
     <div class="bubble" id="bubble"></div>
     <div class="toast" id="toast"></div>
+    <svg class="ring" viewBox="0 0 46 46" id="ring" style="display:none"><circle cx="23" cy="23" r="18" fill="#14101a" stroke="#14101a" stroke-width="6"/><circle id="ringArc" cx="23" cy="23" r="18" fill="none" stroke="#8be04e" stroke-width="6" stroke-dasharray="113" stroke-dashoffset="113" transform="rotate(-90 23 23)"/></svg>
+    <div class="pop" id="pop" role="dialog" aria-label="Piko's details" hidden>
+      <div class="pophead">
+        <div>
+          <div class="port" id="port" title="Click for head scritches">
+      <svg id="portSvg" viewBox="0 0 240 240" aria-label="Close-up of your conure">
+        <rect id="portBg" width="240" height="240" fill="#ffd98a"/>
+        <circle id="portSun" cx="200" cy="30" r="70" fill="#fff6c9" opacity=".6"/>
+        <rect x="0" y="216" width="240" height="11" rx="5.5" fill="#b07a44"/><rect x="0" y="216" width="240" height="4" rx="2" fill="#d9a66e"/>
+        <g id="portPet" class="pet" transform="translate(112 220) scale(1.45)"></g>
+        <g id="pfx"></g>
+      </svg>
+          </div>
+          <small class="porthint">Click for head scritches</small>
+        </div>
+        <div>
+          <div class="popname"><span class="mood" id="mood">Piko · Happy</span><button class="x" id="popX" aria-label="Close details">×</button></div>
+          <div class="stats" id="stats"></div>
+        </div>
+      </div>
+      <div class="sec">
+        <h2>This spot</h2>
+        <div class="spotname" id="spName">Inside the cage</div>
+        <div class="feathers" id="spFeathers" aria-label="Comfy rating"></div>
+        <div class="fac" id="spFac"></div>
+        <p class="hint" id="spHint"></p>
+      </div>
+      <div class="sec">
+        <h2>Preen spot journal</h2>
+        <div class="jr" id="journal"></div>
+        <p class="hint">Click a spot to fly there. Feathers show your best preen at each spot.</p>
+      </div>
+    </div>
   </div>
   <div class="dock">
     <button class="act main" id="bPreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21 C6 11 12 4 20 3 C19 11 13 17 5 21Z M7 18 L15 9" fill="#fff" stroke="#14101a" stroke-width="2"/></svg><span>Preen here</span></button>
@@ -508,34 +569,7 @@ footer{max-width:1440px;margin:auto;padding:0 clamp(12px,3vw,28px) 28px;color:va
   </div>
 </section>
 
-<aside class="side">
-  <div class="card">
-    <div class="port" id="port" title="Click for head scritches">
-      <svg id="portSvg" viewBox="0 0 240 240" aria-label="Close-up of your conure">
-        <rect id="portBg" width="240" height="240" fill="#ffd98a"/>
-        <circle id="portSun" cx="200" cy="30" r="70" fill="#fff6c9" opacity=".6"/>
-        <rect x="0" y="216" width="240" height="11" rx="5.5" fill="#b07a44"/><rect x="0" y="216" width="240" height="4" rx="2" fill="#d9a66e"/>
-        <g id="portPet" class="pet" transform="translate(112 220) scale(1.45)"></g>
-        <g id="pfx"></g>
-      </svg>
-      <span class="mood" id="mood">Happy</span>
-      <svg class="ring" viewBox="0 0 46 46" id="ring" style="display:none"><circle cx="23" cy="23" r="18" fill="#14101a" stroke="#14101a" stroke-width="6"/><circle id="ringArc" cx="23" cy="23" r="18" fill="none" stroke="#8be04e" stroke-width="6" stroke-dasharray="113" stroke-dashoffset="113" transform="rotate(-90 23 23)"/></svg>
-    </div>
-    <div class="stats" id="stats"></div>
-  </div>
-  <div class="card">
-    <h2>This spot</h2>
-    <div class="spotname" id="spName">Inside the cage</div>
-    <div class="feathers" id="spFeathers" aria-label="Comfy rating"></div>
-    <div class="fac" id="spFac"></div>
-    <p class="hint" id="spHint"></p>
-  </div>
-  <div class="card">
-    <h2>Preen spot journal</h2>
-    <div class="jr" id="journal"></div>
-    <p class="hint">Click a glowing ring in the room to fly there. Ratings show the best preen you've had at each spot.</p>
-  </div>
-</aside>
+
 </main>
 <footer>Your pet's progress is kept in this browser. Real conure tip: ceiling fans and hot lamps are genuine hazards for free-flying birds.</footer>
 
@@ -783,7 +817,7 @@ const PORT_BG={stand:'#ffe08a',rod:'#ffd067',cageTop:'#e6d8f2',cage:'#d9c9ea',so
 
 /* ---------- state ---------- */
 function autoSky(){const h=new Date().getHours();return h>=7&&h<19?'sunny':'night'}
-const DEF={name:'Piko',food:80,fun:75,energy:85,plum:55,pins:2,xp:0,spot:'cage',dir:1,lamp:false,tv:false,fan:false,sky:null,journal:{},wet:0,sleeping:false,last:Date.now(),goalDay:'',goalN:0,snd:true};
+const DEF={name:'Piko',food:80,fun:75,energy:85,plum:55,pins:2,xp:0,spot:'cage',dir:1,lamp:false,tv:false,fan:false,sky:null,journal:{},wet:0,sleeping:false,poops:[],pooAt:0,pooTold:false,last:Date.now(),goalDay:'',goalN:0,snd:true};
 let S;
 let busy=null, timers=[], cur={x:0,y:0};
 
@@ -793,6 +827,8 @@ function load(d){
   else try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   S=Object.assign({},DEF,saved||{});
   if(S.name==='Pruney') S.name='Piko'; // the first version's default name
+  S.xp=Number.isFinite(+S.xp)?Math.max(0,+S.xp):0;
+  S.poops=(Array.isArray(S.poops)?S.poops:[]).filter(p=>p&&SPOTS[p.s]&&Number.isFinite(p.x)&&Number.isFinite(p.y)).slice(0,POO_MAX);
   if(!SPOTS[S.spot]) S.spot='cage';
   if(!S.sky) S.sky=autoSky();
   const mins=clamp((Date.now()-(S.last||Date.now()))/60000,0,480);
@@ -803,6 +839,53 @@ function load(d){
   }
   const today=new Date().toDateString();
   if(S.goalDay!==today){S.goalDay=today;S.goalN=0}
+  // droppings while you were away: one per 5 minutes at the spot Piko was on, at most 6
+  const now=Date.now();if(!S.pooAt) S.pooAt=now+POO_MS;
+  for(let k=0;S.pooAt<=now&&k<6;k++){addPoop(S.spot);S.pooAt+=POO_MS}
+  if(S.pooAt<=now) S.pooAt=now+POO_MS;
+}
+
+/* ---------- droppings ---------- */
+const POO_MS=5*60*1000, POO_MAX=12;
+// where a dropping lands for each perch: [x, y, spread]
+const POO={stand:[150,466,14],rod:[236,373,20],cageTop:[372,245,8],cage:[368,424,28],sofaBack:[548,376,10],shoulder:[742,426,6],tv:[985,349,14],lamp:[1178,604,8]};
+let newPoo=-1;
+function addPoop(spot){
+  const [x,y,sp]=POO[spot];
+  S.poops.push({s:spot,x:Math.round(x+(Math.random()*2-1)*sp),y:Math.round(y+Math.random()*3),r:Math.round(Math.random()*50-25)});
+  if(S.poops.length>POO_MAX) S.poops.shift();
+}
+const pooAt=id=>S.poops.filter(p=>p.s===id).length;
+function drawPoops(){
+  $('poops').innerHTML=S.poops.map((p,i)=>`<g class="poo${i===newPoo?' new':''}" data-i="${i}" tabindex="0" role="button" aria-label="Clean up a dropping" transform="translate(${p.x} ${p.y})"><circle class="hit" r="17" fill="transparent"/><g class="pb" transform="rotate(${p.r}) scale(1.75)">
+    <ellipse rx="9" ry="3.2" cy="1.6" fill="#e6f0e0" opacity=".55"/>
+    <path d="M-6.5 1.2 C-7.5 -3 -2 -4.4 0 -2.8 C2 -4.8 7.5 -3.2 6.4 .8 C5.4 3 -5.4 3.4 -6.5 1.2Z" fill="#fbfaf3" stroke="#14101a" stroke-width=".9"/>
+    <path d="M-4.6 -.6 C-4.2 -4.4 1.2 -5.4 2.8 -2.6 C3.8 -.8 1.6 .7 -.6 .2" fill="none" stroke="#2e5524" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-3.8 -1.9 C-3 -3.9 .6 -4.3 1.7 -3" fill="none" stroke="#6b9a45" stroke-width="1" stroke-linecap="round"/></g></g>`).join('');
+  newPoo=-1;
+}
+function plopSound(clean){
+  if(!S.snd) return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+    o.type='sine';o.frequency.setValueAtTime(clean?900:420,t);o.frequency.exponentialRampToValueAtTime(clean?1800:150,t+.12);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.16);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.18)}catch(e){}
+}
+function doPoop(){
+  S.pooAt=Date.now()+POO_MS;
+  addPoop(S.spot);newPoo=S.poops.length-1;
+  if(!S.sleeping){busy='poop';setPose('poop',800)}
+  plopSound(false);drawPoops();drawSpotCard();drawJournal();
+  if(!S.pooTold){S.pooTold=true;later(()=>toast(`${S.name} left a dropping! Click it to clean it up.`,4600),600)}
+  else if(!S.sleeping) later(()=>say(['Oops!','*plop*','Hehe, sorry!'][Math.floor(Math.random()*3)],1500),500);
+  save();
+}
+function cleanPoop(i){
+  const p=S.poops[i];if(!p) return;
+  S.poops.splice(i,1);S.xp+=1;
+  burst('dust',6,{at:[p.x,p.y-4],dy:-30});plopSound(true);
+  if(!S.poops.length) toast('All clean! Bond +1 for every dropping you clean up.',2600);
+  drawPoops();drawSpotCard();drawJournal();drawStats();save();
 }
 function save(){S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
@@ -827,10 +910,12 @@ function comfort(id){
   let sc=.27*f.company+.2*f.calm+.2*f.safe+.15*f.light+.18*wc;
   if(f.safe<.3) sc*=.6;
   if(f.calm<.3) sc*=.7;
-  return {sc,f,wc,rating:clamp(Math.round(sc*5+.3),1,5)};
+  const n=pooAt(id);sc*=1-.12*Math.min(n,4); // droppings make a spot less comfy
+  return {sc,f,wc,n,rating:clamp(Math.round(sc*5+.3),1,5)};
 }
 function complaint(id){
-  const {f,wc}=comfort(id);
+  const {f,wc,n}=comfort(id);
+  if(n>=2) return 'Eww, it\'s messy here!';
   if(f.safe<.35) return S.lamp&&id==='lamp'?'Hot hot hot!':'Not safe up here!';
   if(f.calm<.35) return S.tv&&id==='tv'?'Too loud!':'Too drafty!';
   if(wc<.45) return f.warm>.78?'Too warm!':'Brr, chilly.';
@@ -885,10 +970,10 @@ function drawSpotCard(){
   $('spName').textContent=SPOTS[S.spot].name;
   $('spFeathers').innerHTML=Array.from({length:5},(_,i)=>feather(i<c.rating)).join('');
   $('spFeathers').setAttribute('aria-label',`Comfy rating ${c.rating} of 5`);
-  const rows=[['Light',f.light,'#ffe25a'],['Cosy warmth',c.wc,'#ff8a5c'],['Calm',f.calm,'#3fd8e8'],['With you',f.company,'#ff5c93'],['Safety',f.safe,'#8be04e']];
+  const rows=[['Light',f.light,'#ffe25a'],['Cosy warmth',c.wc,'#ff8a5c'],['Calm',f.calm,'#3fd8e8'],['With you',f.company,'#ff5c93'],['Safety',f.safe,'#8be04e'],['Clean',clamp(1-.25*c.n),'#c9b6ff']];
   $('spFac').innerHTML=rows.map(([l,v,col])=>`<span>${l}</span><div class="bar"><i style="width:${Math.round(v*100)}%;background:${col}"></i></div>`).join('');
   const tips={stand:'Sunlight makes preening glossy. Best on a sunny day.',rod:'Birds love height, but it\'s far from you and a spinning fan makes it scary.',cageTop:'A safe home base with a view.',cage:'Super safe and quiet, a bit lonely.',sofaBack:'Close to you. The TV makes it noisy.',shoulder:'Right next to you. Here you can give head scritches for the pin feathers it can\'t reach.',tv:'Warm when the TV is on, but very loud.',lamp:'A switched-on lamp is too hot for little feet.'};
-  $('spHint').textContent=tips[S.spot];
+  $('spHint').textContent=c.n?`${c.n} dropping${c.n>1?'s':''} here make${c.n>1?'':'s'} it less comfy. Click ${c.n>1?'them':'it'} in the room to clean up.`:tips[S.spot];
   $('portBg').setAttribute('fill',PORT_BG[S.spot]);
   $('portSun').setAttribute('opacity',S.sky==='sunny'?(S.spot==='stand'?.95:.55):S.lamp?.4:.12);
 }
@@ -908,12 +993,17 @@ function drawEnv(){
 }
 function drawStats(){
   for(const [k] of STATS){$('b_'+k).style.width=Math.round(S[k])+'%';$('n_'+k).textContent=Math.round(S[k])}
-  const lv=Math.floor(S.xp/60)+1;$('lv').textContent=lv;$('xpBar').style.width=Math.round(S.xp%60/60*100)+'%';
+  const xp=Math.max(0,+S.xp||0), lv=Math.floor(xp/60)+1, into=Math.floor(xp%60);
+  if(lastLv&&lv>lastLv){toast(`Bond level ${lv}! ${S.name} trusts you a little more.`);burst('heart',4,{up:100,dy:-60})}
+  lastLv=lv;
+  $('lv').textContent=lv;$('xpBar').style.width=Math.round(into/60*100)+'%';$('xpTxt').textContent=`${into}/60`;
+  $('lv').parentNode.title=`Bond level ${lv}: ${into} of 60 points to level ${lv+1}. Grows with good preens, scritches, play and cleaning up.`;
   $('goalTxt').textContent=`${Math.min(S.goalN,3)} / 3`+(S.goalN>=3?' — done!':'');
   let m='Happy';
   const low=STATS.map(([k,l])=>[k,S[k]]).sort((a,b)=>a[1]-b[1])[0];
   if(S.sleeping) m='Sleeping';
   else if(busy==='preen') m='Preening';
+  else if(busy==='sing') m='Singing';
   else if(low[1]<30) m={food:'Hungry',fun:'Bored',energy:'Sleepy',plum:'Scruffy'}[low[0]];
   else if(S.pins>=4) m='Itchy head';
   else if(S.plum>85&&S.fun>70) m='Glowing';
@@ -927,7 +1017,13 @@ function place(x,y,dir){
   cur={x,y};
   $('petPos').setAttribute('transform',`translate(${x} ${y}) scale(${.92*dir} .92)`);
 }
-function drawAll(){drawEnv();drawStats();drawSpots();drawJournal();drawSpotCard()}
+function drawAll(){drawEnv();drawStats();drawSpots();drawJournal();drawSpotCard();drawPoops();if(popOpen)sidePop()}
+let lastLv=0,popOpen=false;
+function sidePop(){$('pop').classList.toggle('left',cur.x>760)}
+function openPop(v){
+  popOpen=v??!popOpen;$('pop').hidden=!popOpen;$('petPos').setAttribute('aria-expanded',String(popOpen));
+  if(popOpen){sidePop();drawAll()}
+}
 
 /* ---------- feedback ---------- */
 let bubT,toastT;
@@ -946,7 +1042,7 @@ const FX={
   crumb:()=>`<circle r="2.5" fill="#ffc93c" stroke="#1c1726" stroke-width="1"/>`,
 };
 function burst(kind,n,opt={}){
-  const targets=[[$('fx'),cur.x,cur.y-(opt.up??50)*.92,1],[$("pfx"),112,220-(opt.up??50)*1.45,1.6]];
+  const targets=opt.at?[[$('fx'),opt.at[0],opt.at[1],.5]]:[[$('fx'),cur.x,cur.y-(opt.up??50)*.92,1],[$("pfx"),112,220-(opt.up??50)*1.45,1.6]];
   for(const [layer,x,y,k] of targets){
     for(let i=0;i<n;i++){
       const g=document.createElementNS(NS,'g');g.setAttribute('transform',`translate(${x+(Math.random()-.5)*30*k} ${y+(Math.random()-.5)*20*k})`);
@@ -959,11 +1055,11 @@ function burst(kind,n,opt={}){
   }
 }
 function setPose(p,ms){
-  pets.forEach(e=>{e.classList.remove('preen','scritch','dance','eat','startle','fly');if(p)e.classList.add(p)});
+  pets.forEach(e=>{e.classList.remove('preen','scritch','dance','eat','startle','fly','sing','poop');if(p)e.classList.add(p)});
   if(ms) later(()=>{pets.forEach(e=>e.classList.remove(p));if(busy===p)busy=null;drawStats()},ms);
 }
 function later(f,ms){const t=setTimeout(f,ms);timers.push(t);return t}
-function cancel(){timers.forEach(clearTimeout);timers=[];clearInterval(preenIv);$('ring').style.display='none';busy=null;setPose(null)}
+function cancel(){timers.forEach(clearTimeout);timers=[];clearInterval(preenIv);stopSong();$('ring').style.display='none';busy=null;setPose(null)}
 
 /* ---------- actions ---------- */
 let preenIv=0;
@@ -1000,7 +1096,7 @@ function preen(){
   const c=comfort(S.spot), mult=(S.wet>0?1.6:1)*(S.spot==='shoulder'?1.2:1);
   busy='preen';setPose('preen');drawStats();chirp();
   const total=30*c.sc*mult, steps=20, dur=6400;
-  let i=0;const ring=$('ring'),arc=$('ringArc');ring.style.display='';arc.setAttribute('stroke-dashoffset','113');
+  let i=0;const ring=$('ring'),arc=$('ringArc');ring.style.left=((cur.x+50)/12)+'%';ring.style.top=((cur.y-112)/7.2)+'%';ring.style.display='';arc.setAttribute('stroke-dashoffset','113');
   say(S.wet>0?'Bath time preen!':'*preen preen*',1600);
   preenIv=setInterval(()=>{
     i++;
@@ -1071,6 +1167,42 @@ function nap(){
   drawAll();save();
 }
 
+/* ---------- singing: at 100% fun Piko sings an original little whistle tune ---------- */
+let song=null,sangAt=0;
+const TUNE=[[0,1],[4,1],[7,1],[4,1],[9,2],[7,1],[4,1],[2,1],[5,1],[9,1],[5,1],[7,3],[-1,1],
+            [0,1],[4,1],[7,1],[12,2],[11,1],[9,1],[7,1],[4,1],[5,1],[2,1],[0,3]];
+const BEAT=.2;
+function playSong(){
+  const total=TUNE.reduce((s,[,b])=>s+b,0)*BEAT;
+  if(!S.snd) return total*1000;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const t0=ac.currentTime+.05, master=ac.createGain();master.gain.value=.055;master.connect(ac.destination);
+    const o=ac.createOscillator(),g=ac.createGain(),vib=ac.createOscillator(),vg=ac.createGain();
+    o.type='sine';o.frequency.value=1046.5;vib.frequency.value=7;vg.gain.value=16;vib.connect(vg).connect(o.frequency);
+    g.gain.value=0;o.connect(g).connect(master);
+    let t=t0;
+    for(const [s,b] of TUNE){
+      const f=1046.5*2**(s/12), d=b*BEAT;
+      o.frequency.setTargetAtTime(f,t,.012);g.gain.setTargetAtTime(1,t,.01);g.gain.setTargetAtTime(0,t+d*.8,.02);
+      if(b>=2){o.frequency.setTargetAtTime(f*1.06,t+d*.45,.008);o.frequency.setTargetAtTime(f,t+d*.58,.008)} // a little trill on long notes
+      t+=d;
+    }
+    o.start(t0);vib.start(t0);o.stop(t+.3);vib.stop(t+.3);
+    song={master};
+  }catch(e){}
+  return total*1000;
+}
+function stopSong(){if(!song) return;try{song.master.gain.setTargetAtTime(0,ac.currentTime,.02)}catch(e){}song=null}
+function sing(){
+  sangAt=Date.now();busy='sing';setPose('sing');S.xp+=2;
+  say(`♪ ${S.name} is singing! ♫`,2600);
+  const ms=playSong();
+  for(let t=0;t<ms;t+=450) later(()=>burst('note',1,{up:104,dy:-90,dx:(18+Math.random()*30)*(S.dir||1)}),t);
+  later(()=>{song=null;setPose(null);busy=null;say('Ta-daa!',1600);drawStats();save()},ms+200);
+  drawStats();
+}
+
 /* ---------- loop ---------- */
 let tickN=0;
 function tick(){
@@ -1081,10 +1213,13 @@ function tick(){
   S.food=Math.max(0,S.food-1.1*m);S.fun=Math.max(0,S.fun-(S.spot==='shoulder'?.4:1.4)*m);S.plum=Math.max(0,S.plum-.5*m);
   if(S.wet>0)S.wet--;
   if(tickN%90===0&&S.pins<6)S.pins++;
+  if(Date.now()>=S.pooAt&&!busy) doPoop();
+  if(!busy&&!S.sleeping&&S.fun>=99.5&&Date.now()-sangAt>60000) sing();
   if(!busy&&!S.sleeping&&tickN%17===0&&Math.random()<.55){
     const c=comfort(S.spot);
     if(S.plum<60&&c.rating>=4&&Math.random()<.5){say('*starts preening*');preen()}
     else if(S.pins>=3&&S.spot==='shoulder') say('Scritch my head?');
+    else if(S.poops.length>=3) say('Clean up, please!');
     else if(S.food<30) say('Hungry!');
     else if(S.fun<30) say('Play with me!');
     else say(['*chirp*',`${S.name}!`,'Pretty bird!','Hehehe','*beak grind*','Hi hi!'][Math.floor(Math.random()*6)]);
@@ -1098,7 +1233,12 @@ function tick(){
 $('spots').addEventListener('click',e=>{const g=e.target.closest('.spot');if(g)flyTo(g.dataset.id)});
 $('spots').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.spot');if(g){e.preventDefault();flyTo(g.dataset.id)}}});
 $('journal').addEventListener('click',e=>{const b=e.target.closest('button');if(b)flyTo(b.dataset.id)});
-$('petPos').addEventListener('click',scritch);
+$('petPos').addEventListener('click',()=>openPop());
+$('petPos').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPop()}});
+$('popX').addEventListener('click',()=>{openPop(false);$('petPos').focus()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&popOpen){openPop(false);$('petPos').focus()}});
+$('poops').addEventListener('click',e=>{const g=e.target.closest('.poo');if(g)cleanPoop(+g.dataset.i)});
+$('poops').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.poo');if(g){e.preventDefault();cleanPoop(+g.dataset.i)}}});
 $('port').addEventListener('click',scritch);
 $('bPreen').addEventListener('click',preen);
 $('bFeed').addEventListener('click',feed);
@@ -1121,7 +1261,7 @@ function start(d){
   drawAll();
   setInterval(tick,1000);
   setTimeout(()=>say(`Hi! I'm ${S.name}!`),600);
-  if(!Object.keys(S.journal).length) setTimeout(()=>toast('Fly your conure around the room and find the comfiest spot to preen.',5200),2600);
+  if(!Object.keys(S.journal).length) setTimeout(()=>toast(`Fly ${S.name} around the room to find the comfiest preen spot. Click ${S.name} for details.`,5600),2600);
 }
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>{S.last=Date.now();return S});

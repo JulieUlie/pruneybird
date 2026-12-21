@@ -14,8 +14,11 @@ const errs = []; page.on('pageerror', e => errs.push(e.message));
 await page.goto(pathToFileURL(join(here, '../site/index.html')).href);
 await page.addStyleTag({ content: '.pet *{animation-play-state:paused!important}' });
 await page.waitForTimeout(900);
-await page.locator('#port').screenshot({ path: join(out, 'portrait.png') });
 await page.locator('.stage').screenshot({ path: join(out, 'room.png') });
+// open Piko's details popup for the portrait and a popup shot
+await page.evaluate(() => { document.getElementById('pop').hidden = false; });
+await page.locator('#port').screenshot({ path: join(out, 'portrait.png') });
+await page.locator('.stage').screenshot({ path: join(out, 'room-popup.png') });
 // big standalone close-up of the bird
 await page.evaluate(() => {
   const s = document.getElementById('portSvg').cloneNode(true);
