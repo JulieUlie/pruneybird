@@ -10,16 +10,15 @@ const { chromium } = require('@playwright/test');
 const out = resolve(process.argv[2] || join(here, '../site/og.jpg'));
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+await page.addInitScript(() => localStorage.setItem('pruneybird.v1', JSON.stringify({ spot: 'shoulder', last: Date.now(), pooAt: Date.now() + 6e5 })));
 await page.goto(pathToFileURL(join(here, '../site/index.html')).href);
-await page.evaluate(() => localStorage.clear());
-await page.reload();
 await page.waitForTimeout(400);
 await page.addStyleTag({ content: `
-  header,footer,.dock,.pop,.bubble,.toast,#spots,#poops{display:none!important}
+  header,footer,.dock,.pop,.bubble,.toast,#spots,#poops,.wash{display:none!important}
   main{display:block;padding:0;max-width:none}
   .stage{border:0;border-radius:0;box-shadow:none}
   .scene{width:1200px;height:630px;aspect-ratio:auto}
-  .scene svg#room{height:auto;top:-60px}
+  .scene .layer{height:auto!important;inset:auto!important;left:0!important;top:-60px!important}
   .pet *{animation-play-state:paused!important}
   .og{position:absolute;left:36px;top:30px;z-index:9;background:#24182d;border:4px solid #14101a;border-radius:22px;padding:18px 24px 20px;box-shadow:0 6px 0 #14101a;max-width:430px}
   .og h1{font:400 64px/1 "Lilita One",Impact,sans-serif;color:#8be04e;-webkit-text-stroke:2px #14101a;paint-order:stroke fill;transform:skew(-6deg);margin:0}
