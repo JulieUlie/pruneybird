@@ -47,6 +47,17 @@ npx http-server site -p 8141
 
 The render scripts borrow the Playwright install of the ApplyTrack app in the same workspace.
 
+## Tests
+
+41 Playwright tests: `npm install`, then `npm test`. GitHub Actions runs them on every push.
+
+- **Intro:** hatching by tap and by space bar, naming, the name kept from version 1, and saves that survive a reload.
+- **Play:** a round preened in time and a round missed, flying to the golden light, new levels and ages, the song at 100% fun, droppings, golden feathers, damaged saves, and nothing running down while you are away.
+- **Room:** her details, renaming, starting over, the switches by keyboard, the sound button, and axe accessibility scans.
+- **Screen formats:** the egg, the room and her details on 13 common phones, tablets and desktop screens.
+
+They found two problems, both fixed: the lamp and the TV were too small to tap on phones, and the star ratings had no role for screen readers.
+
 ## Deployment
 
 ```

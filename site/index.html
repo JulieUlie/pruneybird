@@ -599,8 +599,8 @@ footer{max-width:1440px;margin:auto;padding:0 clamp(12px,3vw,28px) 28px;color:va
     <svg id="live" class="layer" viewBox="0 0 1200 720">
       <defs><radialGradient id="gGold"><stop offset="0" stop-color="#fffbe2"/><stop offset=".3" stop-color="#ffe27a" stop-opacity=".95"/><stop offset=".62" stop-color="#ffb31f" stop-opacity=".6"/><stop offset="1" stop-color="#ff9d0a" stop-opacity="0"/></radialGradient></defs>
       <rect class="toy" data-k="sky" x="78" y="146" width="160" height="150" tabindex="0" role="button" aria-label="Change the weather outside"/>
-      <rect class="toy" data-k="tv" x="924" y="368" width="142" height="71" tabindex="0" role="button" aria-label="TV on or off"/>
-      <rect class="toy" data-k="lamp" x="1095" y="240" width="90" height="60" tabindex="0" role="button" aria-label="Lamp on or off"/>
+      <rect class="toy" data-k="tv" x="924" y="368" width="142" height="95" tabindex="0" role="button" aria-label="TV on or off"/>
+      <rect class="toy" data-k="lamp" x="1090" y="240" width="100" height="95" tabindex="0" role="button" aria-label="Lamp on or off"/>
       <g id="poops" pointer-events="none"></g>
       <g id="cosy" style="display:none"><ellipse class="halo" rx="96" ry="96" fill="url(#gGold)"/><g fill="#fff4c9"><circle class="mote" cx="-44" cy="10" r="2" style="animation-delay:-0s"/><circle class="mote" cx="-22" cy="24" r="2.9" style="animation-delay:-0.9s"/><circle class="mote" cx="4" cy="14" r="2.4" style="animation-delay:-1.7s"/><circle class="mote" cx="26" cy="26" r="2.4" style="animation-delay:-0.4s"/><circle class="mote" cx="46" cy="8" r="2" style="animation-delay:-1.3s"/><circle class="mote" cx="-8" cy="-6" r="2.8" style="animation-delay:-2.1s"/></g></g>
       <g id="petPos" class="pet" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" aria-label="Your bird. Click for a close look and details"></g>
@@ -1288,7 +1288,7 @@ function drawPop(){
   const lv=S.lv,gold=lv>=TOP?Math.floor((S.feathers-NEED[TOP-1])/GOLD):0;
   $('pStage').textContent=`${STAGE[stageOf(lv)]} · level ${lv} of ${TOP}`;
   $('pFacts').innerHTML=[['Feathers',S.feathers],['Best streak',S.best],['Stars',`${stars()} of ${TOP*3}`],['Golden feathers',gold]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
-  $('perches').innerHTML=ORDER.map((id,i)=>{const s=SPOTS[id];return i<lv?`<li class="${id===S.spot?'here':''}"><span>${s.name}<small>${s.beat}</small></span><span class="st3" aria-label="${S.stars[id]||0} of 3 stars">${[0,1,2].map(k=>STAR(k<(S.stars[id]||0))).join('')}</span></li>`:`<li class="locked"><span>${s.name}<small>at ${NEED[i]} feathers</small></span></li>`}).join('');
+  $('perches').innerHTML=ORDER.map((id,i)=>{const s=SPOTS[id];return i<lv?`<li class="${id===S.spot?'here':''}"><span>${s.name}<small>${s.beat}</small></span><span class="st3" role="img" aria-label="${S.stars[id]||0} of 3 stars">${[0,1,2].map(k=>STAR(k<(S.stars[id]||0))).join('')}</span></li>`:`<li class="locked"><span>${s.name}<small>at ${NEED[i]} feathers</small></span></li>`}).join('');
   $('songTxt').textContent=`${LEARNED[lv-1]} of ${TUNE.length} notes learned`;
   $('songDots').innerHTML=TUNE.map(([n],i)=>`<i style="height:${8+n*1.3}px" class="${i<LEARNED[lv-1]?'on':''}"></i>`).join('');
   $('portBg').setAttribute('fill',PORT_BG[S.spot]);$('portSun').setAttribute('opacity',S.sky==='sunny'?.6:.2);
