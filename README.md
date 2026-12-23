@@ -1,38 +1,39 @@
 # Pruneybird
 
-A cosy virtual pet game in the browser. You look after **Piko**, a green-cheeked conure, in a gamer living room you share with a blonde streamer (that is you, on the sofa with a cat-ear headset and a laptop), and the main goal is to find the comfiest spots for Piko to preen.
+A cosy one-button rhythm game about a parrot growing up. You hatch an egg, name the baby green-cheeked conure inside, and preen along to her rhythm in a gamer living room you share with a blonde streamer (that is you, on the sofa with a cat-ear headset and a laptop).
 
 Live: https://pruneybird.julietous.workers.dev/
 
 ## How it plays
 
-- **Fly between 8 perches:** a sunny play stand, the curtain rod, the top of the cage, inside the cage, the back of the sofa, your shoulder, the top of the TV and the lamp shade. Click a ring in the room or a row in the journal.
-- **Preen in good spots.** Every spot scores light, cosy warmth, calm, being near you and safety. The sky (sunny, cloudy, night) and the lamp, TV and ceiling fan change those scores. A preen is rated 1 to 5 feathers; in a bad spot Piko gets startled and says why.
-- **Your shoulder is the best spot.** Preening there gives a bonus, and only near you can you give head scritches that clear the pin feathers Piko can't reach.
-- **Pet care:** food, fun, energy and plumage go down over time. Feed, play, mist (a wet bird preens better) and nap. A daily goal of 3 comfy preens, a bond level (with points toward the next level) and a preen-spot journal.
-- **Piko's details:** click Piko to open a popup on the right with the close-up portrait (click it for head scritches), the stats, how comfy the current spot is and the journal. Escape or the close button hides it again.
-- **Droppings:** every 5 minutes Piko leaves a dropping where she's perched. Click it to clean up (bond +1). Droppings make that spot less comfy until you do.
-- **Singing:** when fun reaches 100%, Piko sings a short original whistle tune with music notes floating up.
-- **Bird safety:** Piko won't fly while the ceiling fan is on, and a lit lamp is too hot to perch on.
+- **Hatch her.** Tap the egg four times, watch the shell crack, and give her a name (leave it empty and she is called Piko).
+- **One button does everything.** A golden light marks the cosy spot. Press the button and she flies there; press it again in time with the closing rings to preen. Space, Enter, or a tap on the room works too.
+- **Nothing to look after.** There are no hunger or energy bars and nothing runs down while you are away. A missed beat only costs some fun and your streak.
+- **She grows up.** Feathers take her from fluffy hatchling to fledgling to grown-up bird in 8 levels. Every level opens a new perch with its own rhythm: your shoulder, the sofa, the TV, inside the cage, the cage top, the play stand, the lamp and the curtain rod. After that you collect golden feathers.
+- **She learns a song.** Each level adds notes to her tune. At 100% fun she sings as much as she knows, bonus feathers rain down, and the sky moves on from sunny to cloudy to night.
+- **Click her for a close look.** The view zooms in and her details open: portrait (click it for head scritches), name, streak, stars per perch and her song.
+- **Droppings.** Every 5 minutes of play she leaves one. Click it to clean up; the golden light skips a dirty perch.
+- **Little switches.** The lamp, the TV and the window can be clicked.
 
-Progress is kept in your browser's local storage. Piko never dies.
+Progress is kept in your browser's local storage.
 
 ## How it's built
 
 - One static page, `site/index.html`, with plain JavaScript and inline SVG. No build step, no libraries.
-- The conure is drawn in code: soft painted colour fields, blurred light and shade, generated feather tips, barbs and flight feathers. Every animated part (head, wing, flight wings, tail) is wrapped so its pivot is the local origin, and poses are CSS classes (`preen`, `fly`, `scritch`, `sleep`, `dance`, `eat`, `startle`, `wet`, `sing`, `poop`).
-- The room and the streamer are painted the same way, in calmer colours on purpose, so Piko is the most colourful thing on screen.
-- Two stacked SVG layers: `#room` holds the painted scene, `#live` holds everything that moves or can be clicked (Piko, droppings, cage front, perch rings).
-- At night the room is darkened through a mask with pools of light around the lamp, the TV, the ring light and the neon sign.
-- Chirps, the plop and Piko's song are made with the Web Audio API.
+- The conure is drawn in code at three ages. Feathers and down are generated strand by strand and cross every border, so head, wing, breast and tail read as one body. Animated parts pivot around their own origin and poses are CSS classes. On your shoulder her toes curl over the sleeve.
+- The room and the streamer are painted in calmer colours on purpose, so the bird is the most colourful thing on screen. `scripts/streamer.cjs` generates the streamer.
+- **Sounds are made, not recorded.** Croaks, tiny roars, beak grinding, chatter, chirps, whistles, squawks and grumbles are built sample by sample with random settings (Web Audio API), so no two are the same. What you hear depends on her age and her mood.
+- The rhythm follows the clock instead of the frame rate, and slowly learns the delay of your screen, which helps on TVs.
+- Speech bubbles grow letter by letter. With reduced motion switched on, they appear in one go.
 
 ## Structure
 
 ```
 site/index.html         the whole game
-site/og-20261222.jpg   share banner
+site/og-20261223.jpg    share banner
 scripts/og.mjs          renders the share banner
-scripts/shoot.mjs       renders close-ups of the bird for review
+scripts/shoot.mjs       renders the intro, the room and each age for review
+scripts/streamer.cjs    generates the streamer artwork
 wrangler.jsonc          Cloudflare Worker config (serves ./site)
 ```
 
