@@ -34,7 +34,7 @@ Drag her portrait in the details to turn her 360 degrees: a second bird, built f
 
 ```
 site/index.html         the whole game
-site/og-20261223.jpg    share banner
+site/og-20261226b.jpg    share banner
 scripts/og.mjs          renders the share banner
 scripts/shoot.mjs       renders the intro, the room and each age for review
 scripts/streamer.cjs    generates the streamer artwork
