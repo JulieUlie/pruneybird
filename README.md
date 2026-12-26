@@ -11,7 +11,7 @@ Live: https://pruneybird.julietous.workers.dev/
 - **Nothing to look after.** There are no hunger or energy bars and nothing runs down while you are away. A missed beat only costs some fun and your streak.
 - **She grows up.** Feathers take her from fluffy hatchling to fledgling to grown-up bird in 8 levels. Every level opens a new perch with its own rhythm: your shoulder, the sofa, the TV, inside the cage, the cage top, the play stand, the lamp and the curtain rod. After that you collect golden feathers.
 - **She learns a song.** Each level adds notes to her tune. At 100% fun she sings as much as she knows, bonus feathers rain down, and the sky moves on from sunny to cloudy to night.
-- **Click her for a close look.** The view zooms in and her details open: portrait (click it for head scritches), name, streak, stars per perch and her song.
+- **Click her for a close look.** The view zooms in and her details open: portrait (click it for head scritches, drag it to turn her round), name, streak, stars per perch and her song.
 - **Droppings.** Every 5 minutes of play she leaves one. Click it to clean up; the golden light skips a dirty perch.
 - **Little switches.** The lamp, the TV and the window can be clicked.
 
@@ -25,6 +25,10 @@ Progress is kept in your browser's local storage.
 - **Sounds are made, not recorded.** Croaks, tiny roars, beak grinding, chatter, chirps, whistles, squawks and grumbles are built sample by sample with random settings (Web Audio API), so no two are the same. What you hear depends on her age and her mood.
 - The rhythm follows the clock instead of the frame rate, and slowly learns the delay of your screen, which helps on TVs.
 - Speech bubbles grow letter by letter. With reduced motion switched on, they appear in one go.
+
+## New in v3: in the round (26 Dec 2026)
+
+Drag her portrait in the details to turn her 360 degrees: a second bird, built feather by feather on a solid body for every age, takes over from the painting and hands back when she comes to rest. Also new: dust in the sunbeam, moonlight, her shadow while she flies, loose down, and shell pieces with warm light when she hatches.
 
 ## Structure
 
@@ -49,7 +53,7 @@ The render scripts borrow the Playwright install of the ApplyTrack app in the sa
 
 ## Tests
 
-41 Playwright tests: `npm install`, then `npm test`. GitHub Actions runs them on every push.
+42 Playwright tests: `npm install`, then `npm test`. GitHub Actions runs them on every push.
 
 - **Intro:** hatching by tap and by space bar, naming, the name kept from version 1, and saves that survive a reload.
 - **Play:** a round preened in time and a round missed, flying to the golden light, new levels and ages, the song at 100% fun, droppings, golden feathers, damaged saves, and nothing running down while you are away.

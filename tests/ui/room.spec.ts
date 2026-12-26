@@ -68,3 +68,23 @@ for (const [name, save, details] of [['egg', undefined, false], ['room', MID, fa
     expect(violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ') + ' ' + (n.any[0]?.message ?? '')).join(' | ')}`)).toEqual([]);
   });
 }
+
+test('dragging the portrait turns her all the way round, then the painted bird comes back; a click still scritches', async ({ page }) => {
+  await open(page, MID);
+  await page.locator('#tag').click();
+  const port = page.locator('#port'), box = (await port.boundingBox())!;
+  const y = box.y + box.height / 2, picture = () => page.locator('#portTurn').evaluate((c: HTMLCanvasElement) => c.toDataURL());
+  await page.mouse.move(box.x + 20, y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 50, y, { steps: 3 });
+  await expect(port).toHaveClass(/turning/);
+  await page.waitForTimeout(150);
+  const side = await picture();
+  await page.mouse.move(box.x + 100, y, { steps: 5 });
+  await expect.poll(picture).not.toBe(side);
+  await page.mouse.up();
+  await expect(page.locator('#pfx .fxp')).toHaveCount(0);     // letting go after a turn is not a click
+  await expect(port).not.toHaveClass(/turning/, { timeout: 15_000 });
+  await port.click();
+  await expect(page.locator('#pfx .fxp').first()).toBeAttached();
+});

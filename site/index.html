@@ -88,6 +88,8 @@ header,footer{max-width:min(1440px,calc(var(--stageW) + 56px))!important}
 @media(max-width:700px){.pop,.pop.left{position:fixed;left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:52vh}}
 .port{position:relative;border-radius:14px;overflow:hidden;border:3px solid var(--line);aspect-ratio:1/1;cursor:pointer}
 .port svg{width:100%;height:100%;display:block}
+.port{touch-action:pan-y}.port canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .25s}
+.port.turning{cursor:grabbing}.port.turning canvas{opacity:1}.port #portPet{transition:opacity .25s}.port.turning #portPet{opacity:0}
 .pnm{width:100%;background:#1f1428;border:3px solid var(--line);border-radius:10px;color:var(--lime);font:600 21px Fredoka,Nunito,sans-serif;padding:4px 8px}
 .pstage{font-size:14px;margin:0 0 8px;color:var(--ink)}
 .facts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;margin:0;font-size:13px;color:var(--mute)}
@@ -246,6 +248,15 @@ header,footer{max-width:min(1440px,calc(var(--stageW) + 56px))!important}
 @keyframes tvA{to{transform:translateX(-120px)}}
 @keyframes tvB{to{transform:translateX(-120px)}}
 @keyframes hop{0%,20%{transform:translateY(0)}100%{transform:translateY(-26px)}}
+.dmote{animation:dmote 9s ease-in-out infinite alternate}
+@keyframes dmote{to{transform:translate(var(--mx),var(--my))}}
+.tumble{animation:tumble 1.1s linear infinite}
+@keyframes tumble{to{transform:rotateY(1turn) rotateX(.5turn)}}
+#flySh{transition:opacity .25s}
+.shard{animation:shard 1.25s linear both;transform-box:fill-box;transform-origin:center}
+@keyframes shard{0%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.1,.6,.5,1)}38%{transform:translate(calc(var(--sx)*.5),var(--sy)) rotateX(calc(var(--sr)*.6)) rotateZ(calc(var(--sr)*.4));animation-timing-function:cubic-bezier(.5,0,.9,.6)}85%{opacity:1}100%{transform:translate(var(--sx),220px) rotateX(calc(var(--sr)*1.6)) rotateZ(var(--sr));opacity:0}}
+.hatchlight{animation:hatchlight 1.5s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes hatchlight{0%{transform:scale(.3);opacity:0}15%{transform:scale(.9);opacity:1}100%{transform:scale(1.35);opacity:0}}
 .sky,.night,.lampGlow,.beam,.tvGlow{transition:opacity .6s,fill .6s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;animation-iteration-count:1!important;transition:none!important}}
 footer{max-width:1440px;margin:auto;padding:0 clamp(12px,3vw,28px) 28px;color:var(--mute);font-size:13px}
@@ -275,6 +286,7 @@ footer{max-width:1440px;margin:auto;padding:0 clamp(12px,3vw,28px) 28px;color:va
 <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#689ec5"/><stop offset="0.6" stop-color="#b9d7e6"/><stop offset="1" stop-color="#eaf3f4"/></linearGradient>
 <linearGradient id="skyCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#939ea8"/><stop offset="1" stop-color="#d8dce0"/></linearGradient>
 <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101126"/><stop offset="1" stop-color="#3c385d"/></linearGradient>
+<linearGradient id="moonG" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#b9cbff" stop-opacity=".34"/><stop offset="1" stop-color="#8fa6e6" stop-opacity="0"/></linearGradient>
 <radialGradient id="sunG" ><stop offset="0" stop-color="#fefdf5"/><stop offset="0.22" stop-color="#f8f1ca"/><stop offset="0.4" stop-color="#f3e4af" stop-opacity="0.5"/><stop offset="1" stop-color="#f3e4af" stop-opacity="0"/></radialGradient>
 <radialGradient id="moonG" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#fdfbee"/><stop offset="1" stop-color="#e2dbc1"/></radialGradient>
 <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9dbea4"/><stop offset="1" stop-color="#7a9f85"/></linearGradient><linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ea273"/><stop offset="1" stop-color="#4f7250"/></linearGradient>
@@ -395,7 +407,8 @@ footer{max-width:1440px;margin:auto;padding:0 clamp(12px,3vw,28px) 28px;color:va
 <circle cx="9" cy="66.5" r="8" fill="url(#woodV)" stroke="#4f3826" stroke-width=".8"/><circle cx="6.6" cy="63.6" r="2.2" fill="#fff" opacity=".6" filter="url(#b1)"/><circle cx="303" cy="66.5" r="8" fill="url(#woodV)" stroke="#4f3826" stroke-width=".8"/><circle cx="300.6" cy="63.6" r="2.2" fill="#fff" opacity=".6" filter="url(#b1)"/>
 </g>
 <!-- sunlight: window panes on the floor and a faint beam -->
-<g class="beam" id="beam"><path d="M54 410H248L486 720H196Z" fill="url(#beamG)" filter="url(#b3)"/><g fill="#f8efcc" opacity=".75" filter="url(#b1)"><path d="M196 590h92l22 34h-96zM298 590h92l38 34h-108zM220 634h104l26 46h-108zM334 634h106l48 46h-128z"/></g></g>
+<g class="beam" id="beam"><path d="M54 410H248L486 720H196Z" fill="url(#beamG)" filter="url(#b3)"/><g fill="#f8efcc" opacity=".75" filter="url(#b1)"><path d="M196 590h92l22 34h-96zM298 590h92l38 34h-108zM220 634h104l26 46h-108zM334 634h106l48 46h-128z"/></g><g id="motes"></g></g>
+<g class="beam" id="moonbeam" opacity="0"><path d="M60 410H236L452 720H204Z" fill="url(#moonG)" filter="url(#b3)"/><g fill="#a9bdf0" opacity=".34" filter="url(#b1)"><path d="M196 590h92l22 34h-96zM298 590h92l38 34h-108zM220 634h104l26 46h-108zM334 634h106l48 46h-128z"/></g></g>
 <!-- play stand -->
 <g>
 <ellipse cx="150" cy="605" rx="56" ry="11" fill="#4f3826"/><ellipse cx="150" cy="602" rx="56" ry="11" fill="url(#woodH)"/><ellipse cx="146" cy="600.5" rx="44" ry="7" fill="#dbc2a4" opacity=".5" filter="url(#b1)"/><ellipse cx="150" cy="603" rx="14" ry="3.4" fill="#312116" opacity=".55" filter="url(#b1)"/>
@@ -603,6 +616,7 @@ footer{max-width:1440px;margin:auto;padding:0 clamp(12px,3vw,28px) 28px;color:va
       <rect class="toy" data-k="lamp" x="1090" y="240" width="100" height="95" tabindex="0" role="button" aria-label="Lamp on or off"/>
       <g id="poops" pointer-events="none"></g>
       <g id="cosy" style="display:none"><ellipse class="halo" rx="96" ry="96" fill="url(#gGold)"/><g fill="#fff4c9"><circle class="mote" cx="-44" cy="10" r="2" style="animation-delay:-0s"/><circle class="mote" cx="-22" cy="24" r="2.9" style="animation-delay:-0.9s"/><circle class="mote" cx="4" cy="14" r="2.4" style="animation-delay:-1.7s"/><circle class="mote" cx="26" cy="26" r="2.4" style="animation-delay:-0.4s"/><circle class="mote" cx="46" cy="8" r="2" style="animation-delay:-1.3s"/><circle class="mote" cx="-8" cy="-6" r="2.8" style="animation-delay:-2.1s"/></g></g>
+      <ellipse id="flySh" rx="40" ry="8" fill="#1a0f18" opacity="0" pointer-events="none"/>
       <g id="petPos" class="pet" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" aria-label="Your bird. Click for a close look and details"></g>
       <g id="cageFront" fill="none" pointer-events="none">
 <path d="M312 432V281.6M325 432V271.4M338 432V265.7M353 432V262.1M368 432V261M383 432V262.1M398 432V265.7M411 432V271.4M424 432V281.6M304 318H432M304 402H432" stroke="#6a6771" stroke-width="2"/><path d="M311.4 432V281.6M324.4 432V271.4M337.4 432V265.7M352.4 432V262.1M367.4 432V261M382.4 432V262.1M397.4 432V265.7M410.4 432V271.4M423.4 432V281.6M304 317.300H432M304 401.300H432" stroke="#f5f4f8" stroke-width=".8" opacity=".9"/>
@@ -620,7 +634,7 @@ footer{max-width:1440px;margin:auto;padding:0 clamp(12px,3vw,28px) 28px;color:va
     <div class="pop" id="pop" role="dialog" aria-label="Details" hidden>
       <div class="pophead">
         <div>
-          <div class="port" id="port" title="Click for head scritches">
+          <div class="port" id="port" title="Click for head scritches, drag to turn her round">
       <svg id="portSvg" viewBox="0 0 240 240" aria-label="Close-up of your conure">
         <rect id="portBg" width="240" height="240" fill="#ffd98a"/>
         <circle id="portSun" cx="200" cy="30" r="70" fill="#fff6c9" opacity=".6"/>
@@ -628,8 +642,9 @@ footer{max-width:1440px;margin:auto;padding:0 clamp(12px,3vw,28px) 28px;color:va
         <g id="portPet" class="pet" transform="translate(112 220) scale(1.45)"></g>
         <g id="pfx"></g>
       </svg>
+      <canvas id="portTurn" aria-hidden="true"></canvas>
           </div>
-          <small class="porthint">Click for head scritches</small>
+          <small class="porthint">Click to scritch, drag to turn</small>
         </div>
         <div>
           <div class="popname"><input class="pnm" id="pName" maxlength="14" aria-label="Rename your bird" autocomplete="off"><button class="x" id="popX" aria-label="Close details">×</button></div>
@@ -954,7 +969,7 @@ function eggSVG(){
   <g transform="translate(0 40)"><g id="eWhole" ><g clip-path="url(#eEgg)">${paint}</g>
     <g fill="none" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#eEgg)"><g id="eGlow" stroke="#ffc24a" stroke-width="13" opacity="0" filter="url(#e3)"><path d="${left}"/><path d="${right}"/></g>
     <g stroke="#4b3226" stroke-width="3.2"><path class="ck" pathLength="1" d="${left}"/><path class="ck" pathLength="1" d="${right}"/></g><g stroke="#5f4433" stroke-width="2.2" clip-path="url(#eEgg)">${branch.map((d,i)=>`<path class="br" data-i="${i}" d="${d}"/>`).join('')}</g></g></g>
-  <g id="eOpen" style="display:none"><g clip-path="url(#eEgg)"><path d="${zig}L720 540H480Z" fill="url(#eIn)"/></g><ellipse cx="600" cy="368" rx="107" ry="17" fill="#2e1a12"/>
+  <g id="eOpen" style="display:none"><ellipse id="eRays" cx="600" cy="352" rx="230" ry="200" fill="url(#gGold)" opacity="0"/><g clip-path="url(#eEgg)"><path d="${zig}L720 540H480Z" fill="url(#eIn)"/></g><ellipse cx="600" cy="368" rx="107" ry="17" fill="#2e1a12"/>
     <g clip-path="url(#eIn2)"><g id="eBird"><g class="pet" transform="translate(588 446) scale(2.5)">${chickSVG('h',true)}</g></g></g>
     <g id="eLow"><g clip-path="url(#eBot)"><g clip-path="url(#eEgg)">${paint}</g></g><path d="${zig}" fill="none" stroke="#fffaf0" stroke-width="3.6" stroke-linejoin="round" clip-path="url(#eEgg)"/></g>
     <g id="eCap"><g clip-path="url(#eTop)"><g clip-path="url(#eEgg)">${paint}</g></g></g></g></g>
@@ -997,6 +1012,9 @@ function drawRoomDetail(){
   $('rugFringe').innerHTML=`<path d="${fr}" stroke="#dfcdcb" stroke-width="1.5" stroke-linecap="round"/>`;
 }
 drawRoomDetail();
+// dust that drifts through the sunbeam: small far specks and a few soft ones close by
+$('motes').innerHTML=Array.from({length:26},(_,i)=>{const t=(i*.618)%1,u=(i*.387)%1,x=60+t*140+u*170,y=425+u*250,near=i%7===0;
+  return `<circle class="dmote" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${near?3.4:.9+(i%3)*.45}" fill="#fffbe6" opacity="${near?.35:.9}" style="--mx:${(18+i*7%30)*(i%2?1:-1)}px;--my:${-14-i*5%26}px;animation-duration:${7+i*3%8}s;animation-delay:-${i*1.7%9}s"/>`}).join('');
 
 /* ---------- conure sounds, made sample by sample with random settings so no two are the same ---------- */
 const SR=22050, R=(a,b)=>a+Math.random()*(b-a), RI=(a,b)=>Math.floor(R(a,b+1)), one=a=>a[Math.floor(Math.random()*a.length)];
@@ -1234,7 +1252,7 @@ function drawEnv(){
   const night=S.sky==='night', sunny=S.sky==='sunny';
   $('sky').setAttribute('fill',`url(#${night?'skyNight':sunny?'skyDay':'skyCloud'})`);
   $('sun').setAttribute('opacity',sunny?1:0);$('clouds').setAttribute('opacity',S.sky==='cloudy'?1:0);$('moon').setAttribute('opacity',night?1:0);
-  $('beam').setAttribute('opacity',sunny?.62:S.sky==='cloudy'?.1:0);
+  $('beam').setAttribute('opacity',sunny?.62:S.sky==='cloudy'?.1:0);$('moonbeam').setAttribute('opacity',night?.8:0);
   $('night').setAttribute('opacity',night?.66:S.sky==='cloudy'?.16:0);
   $('hLamp').setAttribute('opacity',S.lamp?1:0);$('hTv').setAttribute('opacity',S.tv?.9:0);
   $('hills').setAttribute('style',night?'filter:brightness(.3) saturate(.7)':S.sky==='cloudy'?'filter:brightness(.82) saturate(.7)':'');
@@ -1323,7 +1341,8 @@ function say(t,ms=2200){ // the bubble starts small and grows letter by letter, 
 function toast(t,ms=3200){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),ms)}
 function banner(a,b,ms=3400){$('banT').textContent=a;$('banS').textContent=b;$('banner').classList.add('on');later(()=>$('banner').classList.remove('on'),ms)}
 const FX={
-  feather:()=>{const c=stage==='chick'?one(['#f6e08a','#fff3bf','#a9d267']):one(['#5fb53f','#8ed35c','#c23a55','#4b86d6']);return `<path d="M0 9C-3 2 0-6 8-10C9-2 6 5 0 9Z" fill="${c}"/><path d="M0 9C2 3 4-3 8-10" stroke="#fff" stroke-width=".7" fill="none" opacity=".6"/>`},
+  feather:()=>{const c=stage==='chick'?one(['#f6e08a','#fff3bf','#a9d267']):one(['#5fb53f','#8ed35c','#c23a55','#4b86d6']);return `<g class="tumble" style="animation-delay:-${Math.random().toFixed(2)}s"><path d="M-1 13C0 10 0 9 0 8C-4 2-1-7 8-12C10-3 7 5 0 8Z" fill="${c}"/><path d="M0 8C-4 2-1-7 8-12C3-6 1 0 0 8Z" fill="#fff" opacity=".22"/><path d="M1 5l-2.600-2.200M2 2l-3-3M3.300-1l-3-3.600M4.800-4l-2.400-3.400M1 5l3.200-1M2 2l4.200-1.600M3.300-1l4.600-2M4.800-4l3.900-2" stroke="#1c1220" stroke-width=".45" opacity=".35"/><path d="M-1 13C0 8 3-3 8-12" stroke="#fff" stroke-width=".7" fill="none" opacity=".75"/></g>`},
+  down:()=>{const c=one(stage==='chick'?['#fff3bf','#ecd873','#c9e29a']:['#eef3e2','#cfe6b4','#d8cfc2']);return `<g class="tumble" style="animation-duration:1.7s;animation-delay:-${Math.random().toFixed(2)}s" stroke="${c}" stroke-width="1" stroke-linecap="round" fill="none"><path transform="scale(1.9)" d="M0 6C0 2 .5-1 2-3M0 4l-4-3M0 4l4-2.500M.3 1.500l-4.600-4.200M.3 1.500l4.800-3M.8-1l-3.600-4.600M.8-1l4.600-3.400M2-3l-1.600-4M2-3l3-3.600"/></g>`},
   gold:()=>`<path d="M0 10C-3 2 0-7 9-11C10-2 7 6 0 10Z" fill="#ffc93c"/><path d="M0 10C2 3 5-4 9-11" stroke="#fff6d0" stroke-width=".9" fill="none"/>`,
   dust:()=>`<path d="M0-5L1.2-1.200L5 0L1.2 1.200L0 5L-1.2 1.200L-5 0L-1.2-1.200Z" fill="#fff"/>`,
   note:()=>`<path d="M0 0V-12L8-15V-3" stroke="#fff" stroke-width="2.2" fill="none"/><circle cx="-2.5" cy="0" r="3.4" fill="#ffd45e"/><circle cx="5.5" cy="-3" r="3.4" fill="#ffd45e"/>`,
@@ -1363,18 +1382,155 @@ function flyTo(id){
   const a={...cur}, s=SPOTS[id], b={x:s.x,y:s.y}, gold=id===S.glow;
   const c={x:(a.x+b.x)/2,y:Math.max(-10,Math.min(a.y,b.y)-110-Math.abs(b.x-a.x)*.08)}, dur=clamp(Math.hypot(b.x-a.x,b.y-a.y)*1.3,600,1250);
   const way=b.x>=a.x?1:-1, end=s.face||way, t0=performance.now();
-  phase='fly';setPose('fly');$('bubble').classList.remove('on');sfx('flutter');if(Math.random()<.6)sfx(stage==='chick'?'peep':'chirp',.7);
+  phase='fly';setPose('fly');burst('down',stage==='chick'?3:4,{dy:46,up:midOf()*.8});$('bubble').classList.remove('on');sfx('flutter');if(Math.random()<.6)sfx(stage==='chick'?'peep':'chirp',.7);
   S.spot=id;drawSpots();drawHud();
   if(gold) later(()=>closeUp(),dur*.45);
   (function step(now){
     const t=clamp((now-t0)/dur), e=t<.5?2*t*t:1-((-2*t+2)**2)/2;
     place((1-e)**2*a.x+2*(1-e)*e*c.x+e*e*b.x,(1-e)**2*a.y+2*(1-e)*e*c.y+e*e*b.y,t<1?way:end);
+    const up=clamp((600-cur.y)/600),sh=$('flySh');sh.setAttribute('transform',`translate(${cur.x+26*up} 612) scale(${.7+up*.8})`);sh.setAttribute('opacity',t<1?((1-up)*.34+.08)*Math.min(1,t*5,(1-t)*5):0);
     if(t<1){requestAnimationFrame(step);return}
     setPose(null);
     if(gold) startRound();
     else{phase='wait';idleAt=performance.now()+3000;drawLum();drawSpots();drawHud();say(dirty(id)?'Eww, it\'s messy here!':one(['Not cosy here.','Hmm, a bit draughty.','The light is over there!']));mutter(CROSS,0,.8);save()}
   })(t0);
 }
+
+/* ---------- the same bird in the round: feather by feather on a solid body, for turning her in the close-up ----------
+   Built in the units of the painted bird (feet at 0,0, up is negative), so heading 0 lines up with the painting. */
+function buildSolid(kind){
+  let sd=19;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647,j=k=>(rn()-.5)*k;
+  const hx=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),mx=(a,b,t)=>{t=clamp(t);return a.map((v,i)=>v+(b[i]-v)*t)};
+  const C=Object.fromEntries(Object.entries({green:'#438a30',lite:'#7dbb52',deep:'#255c1f',grey:'#b3a497',brown:'#5d5248',red:'#93203a',blue:'#3669b1',navy:'#1e3974',cap:'#5f4f45',capL:'#9d8d7f',maroon:'#9c2438',maroonL:'#bd3a52',sun:'#ecd873',lime:'#a3c85a',leaf:'#6fb04a',rose:'#d25a6e',crown:'#a4917a'}).map(([k,v])=>[k,hx(v)]));
+  const parts=[],chick=kind==='chick';
+  const nrm=v=>{const l=Math.hypot(...v)||1;return v.map(a=>a/l)};
+  // a feather (or a strand of down) lying on the body: root p, facing n, tip towards d
+  const lay=(p,n,d,l,w,c,t='f')=>{const k=d[0]*n[0]+d[1]*n[1]+d[2]*n[2];parts.push({t,p,n,d:nrm([d[0]-n[0]*k,d[1]-n[1]*k,d[2]-n[2]*k]),l,w,c})};
+  const ball=(p,r,c,o={})=>parts.push({t:'b',p,r,c,n:o.n,hl:o.hl});
+  const cores=[]; // the solid shape under the feathers: rings [y, middle, half width, half depth]
+  const shell=(rings,n,put)=>{
+    cores.push(rings);
+    const at=y=>{for(let i=1;i<rings.length;i++)if(y<=rings[i][0]){const a=rings[i-1],b=rings[i],t=(y-a[0])/(b[0]-a[0]),q=t*t*(3-2*t);return a.map((v,k)=>k?v+(b[k]-v)*q:y)}return rings.at(-1)};
+    const y0=rings[0][0],y1=rings.at(-1)[0];
+    for(let i=0;i<n;i++){ // evenly spread: golden angle round, evenly down
+      const f=(i+.5)/n,y=y0+(y1-y0)*f,a=i*2.39996+j(.25),[,m,rx,rz]=at(y),d=at(Math.min(y1,y+1)),u=at(Math.max(y0,y-1)),slope=(d[2]-u[2])/2;
+      const c=Math.cos(a),s=Math.sin(a),n3=nrm([c*rz,-slope*Math.min(rx,rz)*.9,s*rx]);
+      put([m+c*rx,y,s*rz],n3,c,s,f);
+    }
+    return at;
+  };
+  const dome=(x,y,rx,ry,rz)=>[-1,-.97,-.86,-.66,-.4,0,.4,.66,.86,.97,1].map(k=>[y+k*ry,x,rx*Math.sqrt(1-k*k)+.4,rz*Math.sqrt(1-k*k)+.4]);
+  if(chick){
+    shell(dome(0,-26,25,25,22),2300,(p,n,c,s)=>{
+      let k=mx(C.sun,C.lime,(.1-c)*1.1+j(.35));k=mx(k,C.leaf,(-c-.35)*1.3+j(.25));k=mx(k,C.rose,(1.05-Math.hypot((p[0]-15)/15,(p[1]+15)/11,Math.max(0,Math.abs(p[2])-15)/9))*2.4+j(.35));
+      lay(p,n,[-.3+j(1.1),1,j(1.1)],5.4,.62,k,'h')});
+    shell(dome(6,-61,21,20,19),1900,(p,n,c)=>{
+      let k=mx(C.sun,C.lime,(-c-.05)*1.1+j(.35));k=mx(k,C.crown,(-p[1]-68)/9+j(.4));lay(p,n,[-.7+j(1.2),.6,j(1.2)],4.6,.6,k,'h')});
+    for(let i=0;i<26;i++)parts.push({t:'h',p:[4+j(12),-80+j(2),j(10)],n:[0,-1,0],d:nrm([-.4+j(.8),-1,j(.8)]),l:6.5,w:.7,c:mx(C.crown,C.lime,.3),free:1});
+    for(const z of [1,-1]){
+      for(let i=0;i<210;i++){const a=rn()*6.283,q=Math.sqrt(rn());lay([-10+Math.cos(a)*q*12,-28+Math.sin(a)*q*13,z*(21+2.4*(1-q))],[Math.cos(a)*q*.7,Math.sin(a)*q*.6,z],[-.5+j(.5),1,0],5,.8,mx(C.lime,C.leaf,rn()),'h')}
+      for(const [x,l] of [[-14,7],[-11,8],[-8,7]])parts.push({t:'q',p:[x,-18,z*21.5],n:[0,0,z],d:nrm([-.5,1,-z*.35]),l:l*.85,w:1.5,c:hx('#4b83c4'),e:hx('#2c558a'),two:1});
+      ball([15.5,-61,z*15.6],7.6,hx('#fff3cc'),{n:[.28,0,z]});ball([16.4,-61,z*16.6],6.1,hx('#2a1408'),{n:[.28,0,z],hl:1});
+    }
+    for(let i=0;i<5;i++)parts.push({t:'q',p:[-19,-13-i%2*2,(i-2)*2],n:nrm([-.4,-1,0]),d:nrm([-1,.35,(i-2)*.14]),l:11,w:1.9,c:mx(C.red,C.rose,rn()),e:hx('#7d1a2e'),two:1});
+  }else{
+    const girth=shell([[-90,16,6,7],[-84,14,13,13],[-76,10,19,17.5],[-66,6,24.5,20.5],[-52,5,27.5,22],[-38,4,26.5,21],[-24,3,22,18],[-13,3,14.5,13],[-6,3,6,7]],1250,(p,n,c,s,f)=>{
+      const [x,y]=p,front=c-Math.abs(s)*.12; // the breast runs round the front, the back is green
+      let k=mx(C.brown,C.grey,.55+j(.5));k=mx(k,C.red,(y+j(7)+57)/15);k=mx(k,C.deep,(y+j(6)+22)/12);
+      k=mx(mx(C.green,C.deep,.35+j(.6)+f*.25),k,(front-.12)*3.2+j(.35));
+      lay(p,n,[-.12-(1-f)*.05,1,0],7.6,3.1,k)});
+    shell(dome(17,-100,17.6,17,14.4),760,(p,n,c,s)=>{
+      const y=p[1],line=-88-15*clamp((p[0]-1)/30)**.8;
+      let k=mx(C.cap,C.capL,(-y-104)/13*.7+j(.6));k=mx(k,mx(C.green,C.lite,rn()*.5),(y-line)/3+j(.4));
+      lay(p,n,[-1,.55,0],4.4,1.9,k)});
+    for(const z of [1,-1]){
+      // folded wing: long blue flight feathers, green ones over them, rows of coverts on top
+      [[4,-46,-10,0],[1,-45,-14,3],[-2,-45,-18,5],[-6,-45,-21,5],[-9,-45,-24,3]].forEach(([a,b,c,d],i)=>parts.push({t:'q',p:[a,b,z*(20.5-i*.2)],n:nrm([-.25,0,z]),d:nrm([c-a,d-b,-z*11]),l:Math.hypot(c-a,d-b,11),w:5.4,c:mx(C.blue,C.navy,i*.17),e:hx('#102552'),two:1}));
+      [[-8,-50,-20,-14],[-12,-50,-24,-18],[-16,-50,-27,-23],[-20,-50,-29,-29],[-23,-51,-30,-35]].forEach(([a,b,c,d],i)=>parts.push({t:'q',p:[a,b,z*(20.6-i*1.4)],n:nrm([-.4,0,z]),d:nrm([c-a,d-b,-z*7]),l:Math.hypot(c-a,d-b,7),w:5.2,c:mx(C.green,C.deep,.3+i*.12),e:hx('#194016'),two:1}));
+      for(let y=-45,r=0;y>=-80;y-=3.4,r++)for(let x=-25+(r%2?2:0);x<=11;x+=3.9){
+        const u=(x+7)/19,v=(y+61)/21;if(u*u+v*v>1.12)continue;
+        const px=x+j(1.4),py=y+j(1.2),[,mid,rx,rz]=girth(py);if(((px-mid)/(rx+3))**2>.86)continue;const dz=rz*Math.sqrt(Math.max(.12,1-((px-mid)/(rx+3))**2))+1.5;
+        lay([px,py,z*dz],[(px-5)/30,-Math.max(0,-py-64)/26,z],[-.3,1,-z*.1],y>-53?9:6.6,y>-53?3.3:2.8,mx(C.deep,C.lite,clamp((-py-46)/34*.55+(px+27)/41*.25+j(.35))),'f')}
+      ball([24,-101,z*12.1],5.7,hx('#ece5d6'),{n:[.32,0,z]});ball([24.5,-101,z*12.8],3.6,hx('#2a1409'),{n:[.32,0,z],hl:1});
+      ball([34,-106.4,z*3],1.7,hx('#7d6f67'));
+    }
+    [[-10,-34,-56,58],[-8,-36,-50,63],[-5,-37,-42,62],[-2,-38,-34,58],[0,-38,-27,50]].forEach(([a,b,c,d],i)=>[1,-1].forEach(z=>{if(i===2&&z<0)return;parts.push({t:'q',p:[a*.6-4,b+14,z*(i-2)*1.5],n:nrm([-.75,-.5,z*.12*(i-2)]),d:nrm([c-a,d-b,z*(i-2)*4]),l:Math.hypot(c-a,d-b)-15,w:4.6,c:mx(C.maroon,C.maroonL,i*.2),e:hx('#440715'),two:1})}));
+    if(kind==='young'){for(let i=0;i<150;i++){const top=i<60,a=rn()*6.283;parts.push(top?{t:'h',p:[12+j(18),-116+Math.abs(j(5)),j(14)],n:[0,-1,0],d:nrm([-.5+j(.9),-1,j(.9)]),l:5.5,w:.6,c:mx(C.capL,[235,226,205],rn()),free:1}:{t:'h',p:[3+Math.cos(a)*15,-13+j(9),Math.sin(a)*13],n:[Math.cos(a),0,Math.sin(a)],d:nrm([Math.cos(a)+j(1),.8,Math.sin(a)+j(1)]),l:5,w:.6,c:mx(C.lite,[215,232,180],rn())})}}
+  }
+  // beak: a chain of rounded pieces that curves down to the tip; feet: legs and gripping toes
+  const chain=(pts,c1,c2)=>{for(let s=0;s<pts.length-1;s++)for(let k=0;k<12;k++){const t=k/12,A=pts[s],B=pts[s+1],v=A.map((a,i)=>a+(B[i]-a)*t);parts.push({t:'c',p:v,r:v[3],c:mx(c1,c2,(s+t)/(pts.length-1))})}};
+  if(chick){chain([[27,-56,0,4.4],[31,-53.5,0,2.8]],hx('#8d655a'),hx('#7a5248'));chain([[25,-62,0,6],[31,-62.500,0,5],[35,-57.5,0,3.4],[34.4,-52.5,0,1.1]],hx('#eebfa2'),hx('#7d594f'))}
+  else{chain([[33,-95,0,4.2],[37.5,-91,0,2.6]],hx('#35323b'),hx('#25232a'));chain([[33.5,-101.5,0,5.6],[39.5,-102.5,0,5],[44.2,-97.5,0,3.7],[44.6,-91.5,0,2.4],[42,-87.5,0,.9]],hx('#4a4652'),hx('#17161b'))}
+  const L=chick?hx('#eaa79d'):hx('#978c94'),D=chick?hx('#c5776f'):hx('#6d636b');
+  for(const z of [1,-1]){const x=chick?0:2,b=z*(chick?10:8);chain([[x,-14,b,2.6],[x,-2,b,2.3]],D,L);for(const [tx,tz] of [[10,2.4],[9,-2.6],[-8,2.2],[-7,-2.4]])chain([[x,-1.4,b,2.3],[x+tx*.6,-1.7,b+tz*.8,2],[x+tx,.6,b+tz,1.3]],L,D)}
+  return {parts,cores};
+}
+const SOLID={},LIGHT=(()=>{const v=[.42,-.72,.56],l=Math.hypot(...v);return v.map(a=>a/l)})();
+function paintSolid(g,k,a){ // k: canvas pixels per unit of the 240-unit portrait
+  const {parts,cores}=SOLID[stage]||(SOLID[stage]=buildSolid(stage)),ca=Math.cos(a),sa=Math.sin(a),m={chick:2.35,young:1.62,grown:1.45}[stage],ox=(stage==='chick'?108:112);
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,g.canvas.width,g.canvas.height);g.setTransform(k*m,0,0,k*m,k*ox,k*220);g.lineCap=g.lineJoin='round';
+  // she turns round her own middle, so she stays in the picture
+  const M=stage==='chick'?3:4,X=(x,z)=>M+(x-M)*ca+z*sa,Z=(x,z)=>z*ca-(x-M)*sa;
+  const dirX=(x,z)=>x*ca+z*sa,dirZ=(x,z)=>z*ca-x*sa,lit=(c,f)=>`rgb(${c.map(v=>clamp(v*f,0,255)|0)})`;
+  const list=[];
+  for(const p of parts){const nz=p.n?dirZ(p.n[0],p.n[2]):1;if(p.n&&!p.two&&!p.free&&nz<(p.t==='b'?.02:-.12))continue;list.push([Z(p.p[0]+(p.d?p.d[0]*p.l*.3:0),p.p[2]+(p.d?p.d[2]*p.l*.3:0))+(p.t==='b'&&p.n?2:0),p,nz])}
+  cores.forEach((r,i)=>{const mid=r[r.length>>1];list.push([Z(mid[1],0)-(i?3:0),{t:'core',r}])});
+  list.sort((p,q)=>p[0]-q[0]);
+  for(const [,p,nz] of list){
+    if(p.t==='core'){
+      g.fillStyle=stage==='chick'?'#8fae48':p.r[0][0]<-105?'#4a4a30':'#2c5a22';g.beginPath();
+      const w=r=>Math.hypot(r[2]*ca,r[3]*sa)*.95;
+      p.r.forEach((r,i)=>g[i?'lineTo':'moveTo'](X(r[1],0)-w(r),r[0]));[...p.r].reverse().forEach(r=>g.lineTo(X(r[1],0)+w(r),r[0]));g.fill();continue}
+    const x=X(p.p[0],p.p[2]),y=p.p[1];
+    if(p.t==='c'){ // beak and toes: smooth along their length, a soft light along the top
+      for(const [o,r,f] of [[0,1,.8],[.16,.8,1],[.34,.5,1.2],[.46,.24,1.6]]){g.fillStyle=lit(p.c,f);g.globalAlpha=o>.3?.3:1;g.beginPath();g.ellipse(x+p.r*o*.5,y-p.r*o,p.r*r,p.r*r,0,0,7);g.fill()}
+      g.globalAlpha=1;continue}
+    if(p.t==='b'){
+      const f=p.n?Math.max(.12,nz):1;
+      const G=g.createRadialGradient(x+p.r*.3*f,y-p.r*.4,p.r*.1,x,y,p.r*1.05);G.addColorStop(0,lit(p.c,1.35));G.addColorStop(.55,lit(p.c,1));G.addColorStop(1,lit(p.c,.62));
+      g.fillStyle=G;g.beginPath();g.ellipse(x,y,p.r*f,p.r,0,0,7);g.fill();
+      if(p.hl){g.fillStyle='#fff';g.beginPath();g.ellipse(x+p.r*.32*f,y-p.r*.38,p.r*.3*f,p.r*.3,0,0,7);g.fill()}
+      continue}
+    const back=p.two&&nz<0?-1:1,nx=dirX(p.n[0],p.n[2])*back,nn=nz*back,L=Math.max(0,nx*LIGHT[0]+p.n[1]*back*LIGHT[1]+nn*LIGHT[2]),f=.6+.62*L+(1-Math.abs(nn))*.06;
+    const tx=dirX(p.d[0],p.d[2])*p.l,ty=p.d[1]*p.l;
+    if(p.t==='h'){g.strokeStyle=lit(p.c,f);g.lineWidth=p.w;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+tx*.5+ty*.12,y+ty*.5-tx*.12,x+tx,y+ty);g.stroke();continue}
+    // across the feather: n x d, seen from here
+    const [n0,n1,n2]=p.n,[d0,d1,d2]=p.d,q=p.t==='q';let sx=dirX(n1*d2-n2*d1,n0*d1-n1*d0)*p.w,sy=(n2*d0-n0*d2)*p.w;
+    // a flight feather seen on its edge still shows some of its width: they are curved, not flat
+    if(q){const T=Math.hypot(tx,ty)||1,across=(-sx*ty+sy*tx)/T,least=p.w*.55;if(Math.abs(across)<least){const s=across<0?-least:least;sx=-ty/T*s;sy=tx/T*s}}
+    g.beginPath();
+    if(q){g.moveTo(x-sx*.35,y-sy*.35);g.bezierCurveTo(x-sx+tx*.25,y-sy+ty*.25,x-sx*.9+tx*.8,y-sy*.9+ty*.8,x+tx,y+ty);g.bezierCurveTo(x+sx*.9+tx*.8,y+sy*.9+ty*.8,x+sx+tx*.25,y+sy+ty*.25,x+sx*.35,y+sy*.35)}
+    else{g.moveTo(x-sx*.8,y-sy*.8);g.bezierCurveTo(x-sx+tx*.7,y-sy+ty*.7,x-sx*.5+tx,y-sy*.5+ty,x+tx,y+ty);g.bezierCurveTo(x+sx*.5+tx,y+sy*.5+ty,x+sx+tx*.7,y+sy+ty*.7,x+sx*.8,y+sy*.8)}
+    g.closePath();g.fillStyle=lit(p.c,f);g.fill();
+    g.strokeStyle=q?lit(p.e,1):lit(p.c,f*.62);g.lineWidth=q?.5:.38;g.globalAlpha=q?.6:.7;g.stroke();
+    g.strokeStyle=lit(p.c,f*1.45);g.lineWidth=q?.45:.3;g.globalAlpha=.5;g.beginPath();g.moveTo(x+tx*.1,y+ty*.1);g.lineTo(x+tx*.92,y+ty*.92);g.stroke();
+    if(q){g.strokeStyle=lit(p.e,1.2);g.lineWidth=.28;g.globalAlpha=.4;g.beginPath();for(let i=2;i<15;i++){const t=i/16,b=Math.sin(Math.PI*Math.min(1,t*1.1))*.8;g.moveTo(x+tx*t,y+ty*t);g.lineTo(x+tx*(t+.06)-sx*b,y+ty*(t+.06)-sy*b);g.moveTo(x+tx*t,y+ty*t);g.lineTo(x+tx*(t+.06)+sx*b,y+ty*(t+.06)+sy*b)}g.stroke()}
+    g.globalAlpha=1;
+  }
+}
+/* drag the portrait sideways to turn her all the way round; she keeps turning a little and then faces you as painted again */
+let turnA=0,turnV=0,turnRaf=0,turnHold=null,turnSkip=false,turnRest=0;
+function turnFrame(now){
+  const c=$('portTurn');turnRaf=0;
+  if(!popOpen){turnA=turnV=0;$('port').classList.remove('turning');return}
+  if(!turnHold){
+    turnA+=turnV;turnV*=calm.matches?0:.95;
+    if(Math.abs(turnV)<.004&&!turnRest) turnRest=now;
+    if(turnRest&&now-turnRest>1400){const home=Math.round(turnA/(2*Math.PI))*2*Math.PI,d=home-turnA;turnA+=calm.matches?d:d*.09;
+      if(Math.abs(d)<.02){turnA=turnV=0;turnRest=0;$('port').classList.remove('turning');return}}
+  }
+  const s=Math.round(c.clientWidth*Math.min(3,Math.max(2,devicePixelRatio||1)));if(c.width!==s)c.width=c.height=s;
+  paintSolid(c.getContext('2d'),s/240,turnA);
+  turnRaf=requestAnimationFrame(turnFrame);
+}
+$('port').addEventListener('pointerdown',e=>{turnSkip=false;turnHold={x:e.clientX,from:e.clientX,on:false,id:e.pointerId}});
+addEventListener('pointermove',e=>{
+  if(!turnHold||e.pointerId!==turnHold.id) return;
+  if(!turnHold.on){if(Math.abs(e.clientX-turnHold.from)<6) return;turnHold.on=turnSkip=true;turnHold.x=e.clientX;turnRest=0;$('port').classList.add('turning');if(!turnRaf)turnRaf=requestAnimationFrame(turnFrame)}
+  turnV=(e.clientX-turnHold.x)/$('port').clientWidth*Math.PI*1.2;turnA+=turnV;turnHold.x=e.clientX;
+});
+const turnDrop=e=>{if(turnHold&&e.pointerId===turnHold.id){turnV=clamp(turnV,-.25,.25);turnHold=null;turnRest=0}};
+addEventListener('pointerup',turnDrop);addEventListener('pointercancel',turnDrop);
 
 /* ---------- preening: tap when the rings meet ---------- */
 let round=null,raf=0;
@@ -1541,7 +1697,7 @@ addEventListener('keydown',e=>{
 });
 $('tag').addEventListener('click',()=>openPop());
 $('popX').addEventListener('click',()=>{openPop(false);$('tag').focus()});
-$('port').addEventListener('click',scritch);
+$('port').addEventListener('click',()=>{if(turnSkip){turnSkip=false;return}scritch()});
 $('songPlay').addEventListener('click',()=>{const ms=playSong(LEARNED[S.lv-1]);setPose('sing',ms)});
 $('pName').addEventListener('input',e=>{const v=e.target.value.trim();if(v){S.name=v;save();$('tagName').textContent=v}});
 $('tSnd').addEventListener('click',()=>{S.snd=!S.snd;if(!S.snd&&ac)ac.suspend();drawEnv();save();if(S.snd)mutter(stage==='chick'?BABY:HAPPY,1)});
@@ -1580,6 +1736,14 @@ function intro(){
   document.querySelectorAll('.ck').forEach(e=>e.style.strokeDashoffset=1);document.querySelectorAll('.br').forEach(e=>e.style.opacity=0);
   $('eggBtn').disabled=false;
 }
+function shellBurst(){
+  if(calm.matches) return;
+  $('eRays').setAttribute('class','hatchlight');
+  const g=document.createElementNS(NS,'g');
+  g.innerHTML=Array.from({length:15},(_,i)=>{const x=510+(i*73)%182,y=348+(i*37)%44,k=7+(i*5)%11,p=[-1,-.4,.3,.9,.5,-.6].map((v,n)=>[v*k+(Math.random()-.5)*4,[-.3,-.9,-.8,.1,.8,.7][n]*k]),d=p.map((q,n)=>(n?'L':'M')+(x+q[0]).toFixed(1)+' '+(y+q[1]).toFixed(1)).join('')+'Z';
+    return `<g class="shard" style="--sx:${((x-600)*(1.3+Math.random())).toFixed(0)}px;--sy:${(-50-Math.random()*120).toFixed(0)}px;--sr:${((Math.random()-.5)*1100).toFixed(0)}deg;animation-delay:${(Math.random()*.08).toFixed(2)}s"><path d="${d}" fill="#c9b5a0" transform="translate(1.6 2.2)"/><path d="${d}" fill="#f7efe4" stroke="#fffaf0" stroke-width=".8"/></g>`}).join('');
+  $('eOpen').appendChild(g);later(()=>g.remove(),1600);
+}
 function tapEgg(){
   const now=performance.now();if(taps>=4||now-eggT<260) return;eggT=now;taps++;
   const w=$('eWhole');w.classList.remove('wob');void w.getBoundingClientRect();w.classList.add('wob');
@@ -1591,7 +1755,7 @@ function tapEgg(){
   }
   crackSound(true);$('eggBtn').disabled=true;caption(['','']);
   later(()=>{
-    w.style.display='none';$('eOpen').style.display='';$('hatch').classList.add('born');later(()=>sfx('peep'),420);later(()=>sfx('beg',.7),1300);
+    w.style.display='none';$('eOpen').style.display='';shellBurst();$('hatch').classList.add('born');later(()=>sfx('peep'),420);later(()=>sfx('beg',.7),1300);
     later(()=>{$('hatCap').hidden=true;$('hatForm').hidden=false;$('hatName').value=S.oldName||'';if(matchMedia('(pointer:fine)').matches)$('hatName').focus({preventScroll:true})},1500);
   },170);
 }
