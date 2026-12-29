@@ -1,7 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Local: serves ./site itself. Live: BASE_URL=https://... npm test
-const BASE_URL = process.env.BASE_URL ?? 'http://127.0.0.1:8141';
+// Local: serves ./site itself. Live: BASE_URL=https://... npm test. PORT lets two parts run next to each other.
+const PORT = Number(process.env.PORT || 8141);
+const BASE_URL = process.env.BASE_URL ?? `http://127.0.0.1:${PORT}`;
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -18,5 +19,5 @@ export default defineConfig({
     // Screen formats: the most used phones, tablets and desktop screens (tests/formats/formats.ts), in Chromium.
     { name: 'formats', testDir: './tests/formats' },
   ],
-  webServer: process.env.BASE_URL ? undefined : { command: 'node scripts/serve.mjs 8141', url: BASE_URL, reuseExistingServer: false },
+  webServer: process.env.BASE_URL ? undefined : { command: `node scripts/serve.mjs ${PORT}`, url: BASE_URL, reuseExistingServer: false },
 });

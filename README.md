@@ -30,11 +30,20 @@ Progress is kept in your browser's local storage.
 
 Drag her portrait in the details to turn her 360 degrees: a second bird, built feather by feather on a solid body for every age, takes over from the painting and hands back when she comes to rest. Also new: dust in the sunbeam, moonlight, her shadow while she flies, loose down, and shell pieces with warm light when she hatches.
 
+## What changed (29 Dec 2026)
+
+- On a desktop screen the line under the room fits on the screen instead of being cut off at the edge; the room is a little smaller for it.
+- A favicon and home-screen icon of the bird, a page of its own for unknown addresses, and a link to the other apps.
+- The dark outline of the logo is now a copy behind the letters. It looks the same, and accessibility checks see the real letter colours.
+
 ## Structure
 
 ```
 site/index.html         the whole game
 site/og-20261226b.jpg    share banner
+site/404.html           page for unknown addresses
+site/favicon.svg        the icon; apple-touch-icon.png is the same drawing at 180 px
+site/_headers           response headers (Cloudflare)
 scripts/og.mjs          renders the share banner
 scripts/shoot.mjs       renders the intro, the room and each age for review
 scripts/streamer.cjs    generates the streamer artwork
@@ -53,11 +62,12 @@ The render scripts borrow the Playwright install of the ApplyTrack app in the sa
 
 ## Tests
 
-42 Playwright tests: `npm install`, then `npm test`. GitHub Actions runs them on every push.
+51 Playwright tests: `npm install`, then `npm test` (`PORT=8142 npm test` runs a second set next to it). GitHub Actions runs them on every push.
 
 - **Intro:** hatching by tap and by space bar, naming, the name kept from version 1, and saves that survive a reload.
 - **Play:** a round preened in time and a round missed, flying to the golden light, new levels and ages, the song at 100% fun, droppings, golden feathers, damaged saves, and nothing running down while you are away.
 - **Room:** her details, renaming, starting over, the switches by keyboard, the sound button, and axe accessibility scans.
+- **The page around it:** head tags and icons, the 404 page, the link to the other apps, the line under the room on desktop screens, and axe with best practices.
 - **Screen formats:** the egg, the room and her details on 13 common phones, tablets and desktop screens.
 
 They found two problems, both fixed: the lamp and the TV were too small to tap on phones, and the star ratings had no role for screen readers.

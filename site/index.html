@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pruneybird</title>
+<link rel="canonical" href="https://pruneybird.julietous.workers.dev/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#24182d">
 <meta name="claude:search" content="Pruneybird is a cosy one-button rhythm game with a parrot. Hatch an egg, name your baby green-cheeked conure, fly her to the golden light and tap in time to preen her feathers. She grows from fluffy hatchling to grown-up bird, unlocks eight perches in a painted living room and learns her own song. Conure sounds such as croaks, tiny roars and beak grinding are made in code.">
 <meta name="description" content="Hatch a baby conure, name her, and preen along to her rhythm. A one-button game about a parrot growing up in your living room.">
 <meta property="og:title" content="Pruneybird">
 <meta property="og:description" content="Hatch a baby conure, name her, and preen along to her rhythm. A one-button game about a parrot growing up in your living room.">
 <meta property="og:image" content="https://pruneybird.julietous.workers.dev/og-20261226b.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pruneybird: a green parrot on her cage at night, with golden rings closing around her">
 <meta property="og:url" content="https://pruneybird.julietous.workers.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pruneybird.julietous.workers.dev/og-20261226b.jpg">
@@ -23,8 +30,11 @@ h1,h2,h3,.disp{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;l
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,.spot:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px clamp(12px,3vw,28px);max-width:1440px;margin:auto}
-.logo{font-size:clamp(32px,5vw,46px);line-height:1;color:var(--lime);-webkit-text-stroke:2px var(--line);paint-order:stroke fill;text-shadow:0 4px 0 var(--line);transform:skew(-6deg)}
-.logo span{color:var(--gold)}
+.logo{font-size:clamp(32px,5vw,46px);line-height:1;color:var(--lime);transform:skew(-6deg)}
+.logo span{color:var(--gold);display:inline-block;position:relative}
+/* the dark outline is a copy behind the letters, so contrast checkers see the letters themselves */
+.logo::before,.logo span::before{position:absolute;left:0;top:0;z-index:-1;color:var(--line);-webkit-text-stroke:2px var(--line);text-shadow:0 4px 0 var(--line)}
+.logo::before{content:"Pruney"/""}.logo span::before{content:"bird"/""}
 .tag{margin-left:auto;display:flex;align-items:baseline;gap:10px;min-height:44px;background:var(--panel);border:3px solid var(--line);border-radius:14px;padding:6px 14px;text-align:left}
 .tag:hover,.snd:hover{background:var(--panel2)}
 .tag b{font:600 22px/1.2 Fredoka,Nunito,sans-serif;color:var(--lime)}
@@ -36,6 +46,9 @@ header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px clam
 input{-webkit-user-select:text;user-select:text}
 :root{--stageW:max(640px,calc((100vh - 200px)*1.6667))}
 main{padding:0 clamp(12px,3vw,28px) 28px;max-width:min(1440px,calc(var(--stageW) + 56px));margin:auto}
+/* tall enough: the line under the room fits as well. Too low for that: it starts below the edge instead of half cut off */
+@media(min-height:780px){:root{--stageW:max(640px,calc((100vh - 248px)*1.6667))}main{padding-bottom:18px}}
+@media(max-height:779px) and (min-width:761px){main{padding-bottom:44px}}
 header,footer{max-width:min(1440px,calc(var(--stageW) + 56px))!important}
 .stage{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;background:var(--panel);border:4px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 0 var(--line)}
 .scene{position:relative;aspect-ratio:1200/720;width:100%;overflow:hidden;touch-action:manipulation}
@@ -84,7 +97,7 @@ header,footer{max-width:min(1440px,calc(var(--stageW) + 56px))!important}
 .x{flex:none;width:38px;height:38px;border:3px solid var(--line);border-radius:10px;background:#2a1d33;font:600 22px/1 Fredoka,Nunito,sans-serif;display:grid;place-items:center;padding:0}
 .x:hover{background:#4b3360}
 .pop .sec{border-top:3px solid var(--line);padding-top:10px}
-.porthint{display:block;text-align:center;font-size:11px;color:var(--mute);margin-top:4px}
+.porthint{display:block;text-align:center;font-size:12px;line-height:1.3;color:var(--mute);margin-top:4px}
 @media(max-width:700px){.pop,.pop.left{position:fixed;left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:52vh}}
 .port{position:relative;border-radius:14px;overflow:hidden;border:3px solid var(--line);aspect-ratio:1/1;cursor:pointer}
 .port svg{width:100%;height:100%;display:block}
@@ -259,7 +272,13 @@ header,footer{max-width:min(1440px,calc(var(--stageW) + 56px))!important}
 @keyframes hatchlight{0%{transform:scale(.3);opacity:0}15%{transform:scale(.9);opacity:1}100%{transform:scale(1.35);opacity:0}}
 .sky,.night,.lampGlow,.beam,.tvGlow{transition:opacity .6s,fill .6s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;animation-iteration-count:1!important;transition:none!important}}
-footer{max-width:1440px;margin:auto;padding:0 clamp(12px,3vw,28px) 28px;color:var(--mute);font-size:13px}
+footer{display:flex;gap:4px 28px;align-items:baseline;justify-content:space-between;margin:auto;padding:0 clamp(12px,3vw,28px) 10px;color:var(--mute);font-size:14px;line-height:1.45}
+footer p{margin:0}
+footer a{flex:none;color:var(--ink);padding:4px 0;text-underline-offset:3px}
+footer a:hover{color:var(--gold)}
+footer a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+@media(max-width:760px){footer{display:block;padding-bottom:20px}footer a{display:inline-block;padding:10px 0}}
+.nojs{padding:0 clamp(12px,3vw,28px);text-align:center;font-size:17px}
 </style>
 </head>
 <body>
@@ -270,6 +289,7 @@ footer{max-width:1440px;margin:auto;padding:0 clamp(12px,3vw,28px) 28px;color:va
 </header>
 
 <main>
+<noscript><p class="nojs">Pruneybird needs JavaScript to hatch. Please switch it on.</p></noscript>
 <section class="stage" id="stage">
   <div class="scene" id="scene">
     <div class="cam" id="cam">
@@ -670,7 +690,7 @@ footer{max-width:1440px;margin:auto;padding:0 clamp(12px,3vw,28px) 28px;color:va
   </div>
 </section>
 </main>
-<footer>One button is all you need: click it, or press space. Progress is kept in this browser. Real conure tip: hot lamps and ceiling fans are genuine hazards for birds that fly free.</footer>
+<footer><p>One button is all you need: click it, or press space. Progress is kept in this browser. Real conure tip: hot lamps and ceiling fans are genuine hazards for birds that fly free.</p><a href="https://apps.julietous.workers.dev/">More apps</a></footer>
 
 <script>
 {

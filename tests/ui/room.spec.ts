@@ -64,7 +64,7 @@ for (const [name, save, details] of [['egg', undefined, false], ['room', MID, fa
     await open(page, save);
     if (details) { await page.locator('#tag').click(); await expect(page.locator('#pop')).toBeVisible(); }
     await page.waitForTimeout(800);
-    const { violations } = await new AxeBuilder({ page }).exclude('.logo') /* axe takes the logo's dark outline for its text colour */.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ') + ' ' + (n.any[0]?.message ?? '')).join(' | ')}`)).toEqual([]);
   });
 }
