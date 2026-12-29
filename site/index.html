@@ -1529,14 +1529,14 @@ function paintSolid(g,k,a){ // k: canvas pixels per unit of the 240-unit portrai
   }
 }
 /* drag the portrait sideways to turn her all the way round; she keeps turning a little and then faces you as painted again */
-let turnA=0,turnV=0,turnRaf=0,turnHold=null,turnSkip=false,turnRest=0;
+let turnA=0,turnV=0,turnRaf=0,turnHold=null,turnSkip=false,turnRest=0,turnLast=0;
 function turnFrame(now){
-  const c=$('portTurn');turnRaf=0;
+  const c=$('portTurn'),k=turnLast?Math.min(30,(now-turnLast)/16.7):1;turnRaf=0;turnLast=now;   // k: steps of 1/60 s since the last frame, so she turns as fast on a slow phone
   if(!popOpen){turnA=turnV=0;$('port').classList.remove('turning');return}
   if(!turnHold){
-    turnA+=turnV;turnV*=calm.matches?0:.95;
+    const keep=.95**k;turnA+=turnV*(1-keep)/.05;turnV*=calm.matches?0:keep;
     if(Math.abs(turnV)<.004&&!turnRest) turnRest=now;
-    if(turnRest&&now-turnRest>1400){const home=Math.round(turnA/(2*Math.PI))*2*Math.PI,d=home-turnA;turnA+=calm.matches?d:d*.09;
+    if(turnRest&&now-turnRest>1400){const home=Math.round(turnA/(2*Math.PI))*2*Math.PI,d=home-turnA;turnA+=calm.matches?d:d*(1-.91**k);
       if(Math.abs(d)<.02){turnA=turnV=0;turnRest=0;$('port').classList.remove('turning');return}}
   }
   const s=Math.round(c.clientWidth*Math.min(3,Math.max(2,devicePixelRatio||1)));if(c.width!==s)c.width=c.height=s;
@@ -1546,7 +1546,7 @@ function turnFrame(now){
 $('port').addEventListener('pointerdown',e=>{turnSkip=false;turnHold={x:e.clientX,from:e.clientX,on:false,id:e.pointerId}});
 addEventListener('pointermove',e=>{
   if(!turnHold||e.pointerId!==turnHold.id) return;
-  if(!turnHold.on){if(Math.abs(e.clientX-turnHold.from)<6) return;turnHold.on=turnSkip=true;turnHold.x=e.clientX;turnRest=0;$('port').classList.add('turning');if(!turnRaf)turnRaf=requestAnimationFrame(turnFrame)}
+  if(!turnHold.on){if(Math.abs(e.clientX-turnHold.from)<6) return;turnHold.on=turnSkip=true;turnHold.x=e.clientX;turnRest=0;$('port').classList.add('turning');if(!turnRaf){turnLast=0;turnRaf=requestAnimationFrame(turnFrame)}}
   turnV=(e.clientX-turnHold.x)/$('port').clientWidth*Math.PI*1.2;turnA+=turnV;turnHold.x=e.clientX;
 });
 const turnDrop=e=>{if(turnHold&&e.pointerId===turnHold.id){turnV=clamp(turnV,-.25,.25);turnHold=null;turnRest=0}};

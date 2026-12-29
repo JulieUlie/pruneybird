@@ -36,6 +36,8 @@ Drag her portrait in the details to turn her 360 degrees: a second bird, built f
 - A favicon and home-screen icon of the bird, a page of its own for unknown addresses, and a link to the other apps.
 - The dark outline of the logo is now a copy behind the letters. It looks the same, and accessibility checks see the real letter colours.
 
+Turning her portrait now follows the clock instead of the number of frames, so she turns back just as fast on a slow phone.
+
 ## Structure
 
 ```
